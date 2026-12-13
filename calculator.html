@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실손보험 청구 예상 계산기 (실습용 샘플)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#0b1f4d;--navy2:#16367a;--mint:#2fd3b5;--ink:#10203f;--sub:#4a5878;--line:#d6dff0;--bg:#eef3fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.app{max-width:480px;margin:0 auto;padding-bottom:28px}
+header{background:linear-gradient(150deg,var(--navy),var(--navy2) 60%,#178c86);color:#fff;padding:26px 20px 30px;border-radius:0 0 28px 28px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700}
+header h1{font-size:28px;font-weight:900;line-height:1.3;margin:14px 0 8px}
+header p{font-size:16.5px;opacity:.9;line-height:1.5}
+.card{background:#fff;margin:16px 16px 0;border-radius:22px;padding:20px 18px;box-shadow:0 6px 18px rgba(16,32,63,.08)}
+.step{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;margin-bottom:12px}
+.step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#9cf0df;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.three{grid-template-columns:1fr 1fr 1fr}
+.chips.one{grid-template-columns:1fr}.chips.one .chip{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px;gap:8px}.chips.one .chip small{margin:0;text-align:right}
+.chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.3;transition:all .15s}
+.chip small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}
+.chip.on{border-color:var(--mint);background:#e6fbf5;box-shadow:inset 0 0 0 1px var(--mint)}
+.yearrow{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--sub);font-weight:700}
+select,input[type=text]{font-family:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+.yearrow{display:grid!important;grid-template-columns:1fr 1fr}.yearrow .yl{grid-column:1/3}.yearrow select{width:100%}
+.sub{font-size:15px;font-weight:800;color:var(--sub);margin:14px 0 8px}
+.hint{font-size:14px;color:var(--sub);margin-top:8px;line-height:1.5}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:16px;font-weight:800;margin-bottom:6px}
+.money{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
+.money input{border:0;flex:1;min-width:0;font-size:22px;font-weight:800;padding:12px 0;outline:none;font-family:inherit;color:var(--ink)}
+.money span{font-size:18px;font-weight:700;color:var(--sub)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:700;line-height:1.4;margin-top:4px}
+.check input{width:22px;height:22px;margin-top:1px;flex:none}
+.presets{display:flex;flex-direction:column;gap:8px}
+.preset{display:flex;align-items:center;gap:12px;border:2px dashed #9fb2d6;background:#f6f9ff;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);text-align:left;cursor:pointer}
+.preset .e{font-size:24px}
+.preset small{display:block;font-size:13.5px;color:var(--sub);font-weight:600}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-size:20px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(90deg,var(--mint),#62e6cb);color:var(--navy);box-shadow:0 10px 22px rgba(47,211,181,.35);margin-top:4px}
+.btn:active{transform:scale(.98)}
+#result{display:none}
+#result.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.big{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:20px;text-align:center}
+.big .lb{font-size:16px;opacity:.85;font-weight:700}
+.big .amt{font-size:40px;font-weight:900;margin:4px 0;color:#9cf0df}
+.big .self{font-size:17px;font-weight:700}
+.big .self b{font-size:22px}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:14px 0 6px;background:rgba(255,255,255,.2)}
+.bar .c{background:#2fd3b5}.bar .s{background:#ffb86b}
+.legend{display:flex;justify-content:center;gap:14px;font-size:13.5px;font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+table.rule{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}
+.rule th{background:#eef3fb;text-align:left;padding:9px 10px;width:38%;font-weight:800;border-bottom:1px solid var(--line);vertical-align:top}
+.rule td{padding:9px 10px;border-bottom:1px solid var(--line);font-weight:600;line-height:1.45}
+.ment{margin-top:14px;background:#fff7e0;border:1.5px solid #f0d58a;border-radius:16px;padding:14px;font-size:16.5px;line-height:1.55;font-weight:600}
+.ment b{display:block;font-size:14px;color:#8a6100;margin-bottom:4px}
+.warn1{margin-top:10px;font-size:14.5px;color:#8b0d0d;font-weight:700;line-height:1.5}
+.disc{margin:16px 16px 0;font-size:14.5px;line-height:1.6;color:#3b4766;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600}
+.src{margin:10px 18px 0;font-size:12.5px;color:var(--sub);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <span class="badge">🧮 AI 실습용 샘플</span>
+  <h1>실손보험<br>청구 예상 계산기</h1>
+  <p>가입 시기와 병원비만 넣으면<br>돌려받을 금액을 미리 볼 수 있어요.</p>
+</header>
+
+<div class="card">
+  <div class="step"><i>1</i>언제 가입하셨어요?</div>
+  <div class="chips" id="genChips">
+    <button class="chip" data-g="1">1세대<small>~2009.9</small></button>
+    <button class="chip" data-g="2">2세대<small>2009.10~2017.3</small></button>
+    <button class="chip" data-g="3">3세대<small>2017.4~2021.6</small></button>
+    <button class="chip on" data-g="4">4세대<small>2021.7~2026.5.5</small></button>
+  </div>
+  <div class="yearrow"><span class="yl">또는 가입 연도로 고르기</span>
+    <select id="yearSel" aria-label="가입 연도"></select>
+    <select id="monSel" aria-label="가입 월"></select>
+  </div>
+  <div id="typeBox" style="display:none">
+    <div class="sub" id="typeTitle">상품 형태</div>
+    <div class="chips" id="typeChips"></div>
+  </div>
+  <div class="hint" id="genHint"></div>
+</div>
+
+<div class="card">
+  <div class="step"><i>2</i>어디서 진료받으셨어요?</div>
+  <div class="chips" id="kindChips">
+    <button class="chip on" data-k="out">🚶 통원<small>외래 진료</small></button>
+    <button class="chip" data-k="in">🛏️ 입원<small>병원에 입원</small></button>
+  </div>
+  <div id="levelBox">
+    <div class="sub">병원 규모</div>
+    <div class="chips three" id="levelChips">
+      <button class="chip on" data-l="clinic">의원<small>동네 병원</small></button>
+      <button class="chip" data-l="hosp">병원<small>병원급</small></button>
+      <button class="chip" data-l="top">상급종합<small id="topSmall">대학병원 등</small></button>
+    </div>
+  </div>
+  <div id="g1Box" style="display:none">
+    <div class="sub">1세대 상품 정보 (증권에서 확인)</div>
+    <div class="chips" id="g1Chips">
+      <button class="chip on" data-c="non">손해보험사<small>자기부담 0%</small></button>
+      <button class="chip" data-c="life">생명보험사<small>자기부담 20%</small></button>
+    </div>
+    <div class="field" id="g1DedField" style="margin-top:10px"><label>통원 공제금액 (증권 확인 후 입력)</label>
+      <div class="money"><input type="text" inputmode="numeric" id="g1Ded" value="0"><span>원</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step"><i>3</i>병원비를 넣어 주세요</div>
+  <div class="sub" style="margin-top:0">👆 눌러서 예시 넣기</div>
+  <div class="presets">
+    <button class="preset" data-p="1"><span class="e">🤧</span><span>동네 내과 25,000원<small>의원 통원 · 급여 25,000원</small></span></button>
+    <button class="preset" data-p="2"><span class="e">💆</span><span>정형외과 도수치료 150,000원<small>의원 통원 · 비급여 150,000원</small></span></button>
+    <button class="preset" data-p="3"><span class="e">🏥</span><span>입원 120만 원<small>급여 40만 원 + 비급여 80만 원</small></span></button>
+  </div>
+  <div class="sub">영수증 금액</div>
+  <div class="field"><label>급여 본인부담금</label><div class="money"><input type="text" inputmode="numeric" id="gAmt" value="25,000"><span>원</span></div></div>
+  <div class="field"><label>비급여</label><div class="money"><input type="text" inputmode="numeric" id="nAmt" value="0"><span>원</span></div></div>
+  <label class="check" id="m3Row"><input type="checkbox" id="m3">비급여가 도수치료·주사·MRI(3대 비급여)예요</label>
+  <div class="hint">영수증의 ‘급여 본인부담금’과 ‘비급여’ 칸 금액을 넣으세요.</div>
+</div>
+
+<div class="card"><button class="btn" id="calcBtn">💰 청구 예상 금액 보기</button></div>
+
+<div class="card" id="result">
+  <div class="big">
+    <div class="lb">예상 청구(환급) 금액</div>
+    <div class="amt" id="rClaim">0원</div>
+    <div class="self">예상 자기부담금 <b id="rSelf">0원</b></div>
+    <div class="bar"><div class="c" id="barC"></div><div class="s" id="barS"></div></div>
+    <div class="legend"><span><i style="background:#2fd3b5"></i>돌려받는 돈</span><span><i style="background:#ffb86b"></i>내가 내는 돈</span></div>
+  </div>
+  <div class="step" style="margin-top:18px"><i>✓</i>적용 기준 한눈에 보기</div>
+  <table class="rule" id="rRule"></table>
+  <div class="warn1" id="rWarn"></div>
+  <div class="ment"><b>💬 고객 설명 한 줄 멘트</b><span id="rMent"></span></div>
+</div>
+
+<div class="disc">⚠️ 본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.</div>
+<div class="src">기준: 생명보험협회 공시실 「1~4세대 실손의료보험 상품별 특징」, 금융위원회 4세대 실손 보도자료(2021.6.29), 보험사 약관 원문 정리 자료 · 2026-12-13 확인. 1회 청구 기준이며 통원·연간 한도, 횟수 한도, 연 200만 원 초과분 보상은 반영하지 않았습니다.</div>
+</div>
+
+<script>
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const num = s => parseInt(String(s).replace(/[^0-9]/g,''),10) || 0;
+const S = { gen:4, type:'std', kind:'out', level:'clinic', g1co:'non' };
+const TYPES = {
+  2: [['opt1','선택형Ⅰ 등 (90%형)','2009.10~2015.8 · 10%'],['std','표준형','2013.1~2017.3 · 20%'],['opt2','선택형Ⅱ','2015.9~2017.3 · 급여10/비급여20']],
+  3: [['std','표준형','급여·비급여 합산 20%'],['opt2','선택형Ⅱ','급여10% · 비급여20%']]
+};
+const FIXED23 = { clinic:10000, hosp:15000, top:20000 };
+const LEVELNAME = { clinic:'의원', hosp:'병원', top:'상급종합병원' };
+
+function pickGenByDate(y,m){
+  const v = y*100+m;
+  if (v <= 200909) return 1;
+  if (v <= 201703) return 2;
+  if (v <= 202106) return 3;
+  return 4;
+}
+function defaultType(gen,y,m){
+  if (gen===2){ const v=y*100+m; return v<201301 ? 'opt1' : 'std'; }
+  if (gen===3) return 'std';
+  return 'std';
+}
+// 연도·월 셀렉트
+const ys=$('#yearSel'), ms=$('#monSel');
+function $(s){return document.querySelector(s)}
+ys.innerHTML = '<option value="">연도</option>' + Array.from({length:2026-1999+1},(_,i)=>2026-i).map(y=>`<option value="${y}">${y}년</option>`).join('');
+ms.innerHTML = '<option value="">월</option>' + Array.from({length:12},(_,i)=>i+1).map(m=>`<option value="${m}">${m}월</option>`).join('');
+function onDate(){
+  const y=+ys.value, m=+ms.value || 6;
+  if(!y) return;
+  if (y*100+m >= 202605 && !(y===2026 && m===5)) { $('#genHint').textContent='2026년 5월 6일 이후 가입은 5세대 실손이라 이 실습 계산기에서는 계산하지 않아요. 증권을 확인해 주세요.'; }
+  const g = pickGenByDate(y, m);
+  setGen(g, defaultType(g,y,m));
+  if ((y===2009||y===2017||y===2021) && !ms.value) $('#genHint').textContent += ' ※ '+y+'년은 가입 월에 따라 세대가 달라요. 월도 골라 주세요.';
+}
+ys.onchange=onDate; ms.onchange=onDate;
+
+function setGen(g,type){
+  S.gen=g; S.type=type || (g===2?'std':'std');
+  document.querySelectorAll('#genChips .chip').forEach(c=>c.classList.toggle('on', +c.dataset.g===g));
+  const tb=$('#typeBox');
+  if (TYPES[g]){ tb.style.display='block';
+    $('#typeChips').className = 'chips' + (TYPES[g].length===3?' one':'');
+    $('#typeChips').innerHTML = TYPES[g].map(t=>`<button class="chip${t[0]===S.type?' on':''}" data-t="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join('');
+    document.querySelectorAll('#typeChips .chip').forEach(c=>c.onclick=()=>{S.type=c.dataset.t; document.querySelectorAll('#typeChips .chip').forEach(x=>x.classList.toggle('on',x===c));});
+  } else tb.style.display='none';
+  $('#g1Box').style.display = g===1 ? 'block':'none';
+  $('#levelBox').style.display = (g===1 || S.kind==='in') ? 'none':'block';
+  $('#topSmall').textContent = g===4 ? '상급종합·종합병원' : '대학병원 등';
+  $('#m3Row').style.display = (g===3||g===4) ? 'flex':'none';
+  const hints={1:'1세대는 상품마다 기준이 달라요. 증권에서 보험사 종류와 통원 공제금액을 확인해 넣어 주세요.',2:'2세대는 상품 형태(선택형Ⅰ·표준형·선택형Ⅱ)를 증권에서 확인해 고르세요.',3:'3세대는 표준형 또는 선택형Ⅱ를 증권에서 확인해 고르세요.',4:'4세대는 급여 20%, 비급여 30%를 내가 부담해요.'};
+  $('#genHint').textContent=hints[g];
+}
+document.querySelectorAll('#genChips .chip').forEach(c=>c.onclick=()=>{ys.value='';ms.value='';setGen(+c.dataset.g);});
+document.querySelectorAll('#kindChips .chip').forEach(c=>c.onclick=()=>setKind(c.dataset.k));
+function setKind(k){S.kind=k;document.querySelectorAll('#kindChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.k===k));$('#levelBox').style.display=(S.gen===1||k==='in')?'none':'block';$('#g1DedField').style.display=k==='in'?'none':'block';}
+function setLevel(l){S.level=l;document.querySelectorAll('#levelChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.l===l));}
+document.querySelectorAll('#levelChips .chip').forEach(c=>c.onclick=()=>setLevel(c.dataset.l));
+document.querySelectorAll('#g1Chips .chip').forEach(c=>c.onclick=()=>{S.g1co=c.dataset.c;document.querySelectorAll('#g1Chips .chip').forEach(x=>x.classList.toggle('on',x===c));});
+document.querySelectorAll('.money input').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);i.value=v?v.toLocaleString('ko-KR'):'';}));
+
+const PRESETS={1:{kind:'out',level:'clinic',g:25000,n:0,m3:false},2:{kind:'out',level:'clinic',g:0,n:150000,m3:true},3:{kind:'in',level:'clinic',g:400000,n:800000,m3:false}};
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{const p=PRESETS[b.dataset.p];setKind(p.kind);setLevel(p.level);$('#gAmt').value=p.g.toLocaleString('ko-KR');$('#nAmt').value=p.n.toLocaleString('ko-KR');$('#m3').checked=p.m3;calc();});
+
+// 계산 — 실손보험_세대별_공식기준_자료.txt 6번 공식과 동일
+function compute(){
+  const G=num($('#gAmt').value), N=num($('#nAmt').value), total=G+N;
+  const m3 = $('#m3').checked && (S.gen===3||S.gen===4) && N>0;
+  const out = S.kind==='out';
+  let self=0; const rows=[]; let note='';
+  const genLabel={1:'1세대 (~2009.9)',2:'2세대 (2009.10~2017.3)',3:'3세대 (2017.4~2021.6)',4:'4세대 (2021.7~2026.5.5)'}[S.gen];
+  rows.push(['가입 세대',genLabel]);
+  if(S.gen===1){
+    const r = S.g1co==='life'?0.2:0;
+    rows.push(['상품 기준', (S.g1co==='life'?'생명보험사':'손해보험사')+' · 자기부담 '+(r*100)+'%']);
+    self = total*r;
+    if(out){ const d=num($('#g1Ded').value); self += d; rows.push(['통원 공제', d? won(d)+' (증권 확인 금액)':'입력 안 함 (증권 확인 필요)']); }
+    note='1세대는 상품마다 기준이 달라 꼭 증권·약관을 확인하세요.';
+  } else if(S.gen===2||S.gen===3){
+    let rateAmt, rateTxt;
+    if(S.type==='opt1'){ rateAmt=total*0.10; rateTxt='급여+비급여 합산 10%'; }
+    else if(S.type==='std'){ rateAmt=total*0.20; rateTxt='급여+비급여 합산 20%'; }
+    else { rateAmt=G*0.10+N*0.20; rateTxt='급여 10% · 비급여 20%'; }
+    if(m3){ // 3세대 3대 비급여 특약: 일반 부분과 분리
+      const base = (S.type==='std'?G*0.20:G*0.10);
+      let gSelf = out ? Math.max(FIXED23[S.level], base) : base; gSelf=Math.min(gSelf,G);
+      let nSelf = out ? Math.max(20000, N*0.30) : N*0.30; nSelf=Math.min(nSelf,N);
+      self = (G>0?gSelf:0) + nSelf;
+      rows.push(['상품 형태', S.type==='std'?'표준형':'선택형Ⅱ']);
+      rows.push(['3대 비급여 특약', out?'2만 원과 30% 중 큰 금액':'30%']);
+      if(G>0) rows.push(['급여 부분', out?LEVELNAME[S.level]+' '+won(FIXED23[S.level])+'과 비율 금액 중 큰 금액':(S.type==='std'?'20%':'10%')]);
+    } else {
+      rows.push(['상품 형태', {opt1:'선택형Ⅰ 등 (90%형)',std:'표준형',opt2:'선택형Ⅱ'}[S.type]]);
+      rows.push(['자기부담률', rateTxt]);
+      if(out){
+        const fx=FIXED23[S.level];
+        self = S.type==='opt1' ? fx : Math.max(fx, rateAmt);
+        rows.push(['통원 공제', LEVELNAME[S.level]+' '+won(fx)+(S.type==='opt1'?'을 뺌':'과 비율 금액 중 큰 금액')]);
+      } else self = rateAmt;
+    }
+    if(!out) note='입원 자기부담이 1년간 200만 원을 넘으면 넘는 금액은 보상돼요(누적 기준).';
+  } else {
+    let gSelf = out ? Math.max(S.level==='top'?20000:10000, G*0.20) : G*0.20;
+    let nSelf = out ? Math.max(30000, N*0.30) : N*0.30;
+    gSelf = Math.min(gSelf,G); nSelf=Math.min(nSelf,N);
+    self = gSelf+nSelf;
+    rows.push(['자기부담률','급여 20% · 비급여 30%']);
+    if(out) rows.push(['통원 공제', '급여: '+(S.level==='top'?'2만 원':'1만 원')+'과 20% 중 큰 금액<br>비급여: 3만 원과 30% 중 큰 금액']);
+    if(m3) rows.push(['3대 비급여','비급여 특약 기준 (도수치료는 10회 단위 확인)']);
+    if(!out) note='급여 입원 자기부담이 1년간 200만 원을 넘으면 넘는 금액은 보상돼요(누적 기준).';
+  }
+  self = Math.min(self,total);
+  const claim = Math.max(0,total-self);
+  rows.push(['진료 구분', out?'통원 · '+(S.gen===1?'—':LEVELNAME[S.level]):'입원']);
+  rows.push(['병원비 합계', won(total)+' (급여 '+won(G)+' + 비급여 '+won(N)+')']);
+  return {G,N,total,self,claim,rows,note};
+}
+function calc(){
+  const r=compute();
+  $('#rClaim').textContent=won(r.claim); $('#rSelf').textContent=won(r.self);
+  const pc = r.total? r.claim/r.total*100 : 0;
+  $('#barC').style.width=pc+'%'; $('#barS').style.width=(r.total?100-pc:0)+'%';
+  $('#rRule').innerHTML=r.rows.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('');
+  $('#rWarn').textContent = r.note ? '※ '+r.note : '';
+  $('#rMent').textContent = r.total===0 ? '병원비 금액을 넣어 주세요.' :
+    `고객님 실손은 ${S.gen}세대라서, 이번 병원비 ${won(r.total)} 중 약 ${won(r.claim)} 정도 청구해 보실 수 있어요. 정확한 금액은 약관과 보험사 심사에 따라 달라질 수 있어요.`;
+  const box=$('#result'); box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+  return r;
+}
+$('#calcBtn').onclick=()=>{calc(); $('#result').scrollIntoView({behavior:'smooth',block:'start'});};
+setGen(4);
+window.__calc = (o)=>{ if(o.gen) setGen(o.gen,o.type); if(o.kind) setKind(o.kind); if(o.level) setLevel(o.level); if(o.co){S.g1co=o.co;} if('g' in o) $('#gAmt').value=o.g; if('n' in o) $('#nAmt').value=o.n; if('m3' in o) $('#m3').checked=o.m3; if('ded' in o) $('#g1Ded').value=o.ded; const r=calc(); return {claim:r.claim,self:r.self}; };
+</script>
+</body>
+</html>

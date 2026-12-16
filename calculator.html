@@ -62,9 +62,58 @@ table.rule{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}
 .disc{margin:16px 16px 0;font-size:14.5px;line-height:1.6;color:#3b4766;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600}
 .src{margin:10px 18px 0;font-size:12.5px;color:var(--sub);line-height:1.5}
 </style>
+<style id="hub-redesign">
+/* 2026-12-16 재디자인: 유인물·커리큘럼과 같은 흰 바탕 + 남색(#1F3A8A) 한 가지 포인트 */
+:root{--navy:#1F3A8A;--navy2:#1F3A8A;--ink:#1b1b1b;--sub:#5c5c5c;--line:#cfd5e3;--bg:#ffffff;--soft:#F3F6FC}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font-size:17px;line-height:1.55}
+.app{max-width:520px;padding-bottom:28px}
+.orgbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 18px;padding:18px 0 10px;border-bottom:2.5px solid var(--navy);font-size:15px;font-weight:700;color:var(--navy)}
+.orgbar .r{font-weight:500;color:#6b6b6b;font-size:14px;white-space:nowrap}
+.backlink{display:inline-block;margin:14px 18px 0;font-size:15.5px;font-weight:700;color:var(--navy);text-decoration:none;padding:6px 0;min-height:36px}
+header{background:#fff;color:var(--ink);padding:14px 18px 4px;border-radius:0}
+.badge{background:var(--navy);border:0;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:700;color:#fff}
+header h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+header p{font-size:17px;color:#4a4a4a;opacity:1}
+.card{background:#fff;margin:14px 18px 0;border:1px solid var(--line);border-radius:14px;padding:18px 16px;box-shadow:none}
+.step{font-size:19px;font-weight:800}
+.step i{background:var(--navy);color:#fff;font-weight:700}
+.chip{border:1px solid var(--line);border-radius:10px;font-weight:700;min-height:56px}
+.chip small{font-weight:500;color:var(--sub);font-size:13px}
+.chip.on{border-color:var(--navy);background:var(--soft);box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy)}
+.chip.on small{color:var(--navy)}
+select,input[type=text]{border:1px solid var(--line);border-radius:10px}
+.yearrow{color:var(--sub)}
+.sub{color:#3a3a3a;font-weight:700;font-size:15.5px}
+.hint{font-size:15px;color:var(--sub)}
+.money{border:1px solid var(--line);border-radius:10px}
+.check{font-size:16px}
+.preset{border:1px dashed #9aa8cc;background:var(--soft);border-radius:10px;font-weight:700;min-height:56px}
+.btn{border-radius:12px;background:var(--navy);color:#fff;box-shadow:none;font-weight:800}
+.big{background:var(--soft);color:var(--ink);border-radius:12px;border-top:3px solid var(--navy)}
+.big .lb{color:var(--navy);opacity:1;font-weight:700}
+.big .amt{color:var(--navy);font-weight:800}
+.bar{background:#e3e7f0}
+.bar .c{background:var(--navy)}
+.bar .s{background:#c9cedb}
+.legend i[style]{background:var(--navy)!important}
+.legend span+span i[style]{background:#c9cedb!important}
+.rule th{background:var(--soft);color:var(--navy)}
+.rule th,.rule td{border-bottom:1px solid #e6e6e6}
+.ment{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px}
+.ment b{color:var(--navy)}
+.warn1{color:#3a3a3a}
+.disc{margin:16px 18px 0;color:#3a3a3a;border:1px solid var(--line);border-radius:12px}
+.src{margin:10px 20px 0;color:var(--sub);font-size:13.5px}
+.sitefoot{margin:22px 18px 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:#5c5c5c}
+a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2px}
+@media (max-width:380px){.orgbar{font-size:13.5px}.orgbar .r{font-size:13px}}
+</style>
 </head>
 <body>
 <div class="app">
+<div class="orgbar"><span>프라임에셋 프리미엄사업부 스탠다드캠퍼스</span><span class="r">QR 웹페이지</span></div>
+<a class="backlink" href="./">← AI 지침 세팅 허브로</a>
 <header>
   <span class="badge">🧮 AI 실습용 샘플</span>
   <h1>실손보험<br>청구 예상 계산기</h1>
@@ -148,6 +197,7 @@ table.rule{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}
 
 <div class="disc">⚠️ 본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.</div>
 <div class="src">기준: 생명보험협회 공시실 「1~4세대 실손의료보험 상품별 특징」, 금융위원회 4세대 실손 보도자료(2021.6.29), 보험사 약관 원문 정리 자료 · 2026-12-13 확인. 1회 청구 기준이며 통원·연간 한도, 횟수 한도, 연 200만 원 초과분 보상은 반영하지 않았습니다.</div>
+<footer class="sitefoot">강사 강호진 · 온라인영업</footer>
 </div>
 
 <script>

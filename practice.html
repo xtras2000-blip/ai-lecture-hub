@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>③ 오늘 실습 질문 · 보험설계사 AI 첫걸음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#0b1f4d;--navy2:#16367a;--mint:#2fd3b5;--ink:#10203f;--sub:#4a5878;--line:#d6dff0;--bg:#eef3fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.app{max-width:520px;margin:0 auto;padding-bottom:40px}
+header{background:linear-gradient(150deg,var(--navy),var(--navy2) 60%,#178c86);color:#fff;padding:22px 18px 20px}
+header h1{font-size:25px;font-weight:900;line-height:1.3}
+header p{font-size:15.5px;opacity:.9;margin-top:6px;line-height:1.5}
+.dl{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;border:0;border-radius:16px;padding:14px 16px;background:#fff;color:var(--navy);font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;text-align:left}
+.dl .e{font-size:24px}.dl small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 10px;background:rgba(238,243,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 1px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.25}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{display:none;padding:4px 14px 0}
+section.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;font-weight:900;margin:16px 4px 4px}
+.lead{font-size:15.5px;color:var(--sub);margin:0 4px 10px;line-height:1.5}
+.card{background:#fff;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 16px rgba(16,32,63,.07)}
+.card h3{font-size:18.5px;font-weight:900;margin-bottom:4px}
+.card .for{font-size:14px;color:var(--sub);margin-bottom:10px;font-weight:600}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.6;background:#f5f8fd;border:1.5px solid var(--line);border-radius:14px;padding:12px;max-height:240px;overflow-y:auto;color:#1c2b4d}
+pre.open{max-height:none}
+.more{background:none;border:0;font-family:inherit;color:var(--navy2);font-weight:800;font-size:14.5px;padding:8px 2px;cursor:pointer}
+.copy{display:block;width:100%;margin-top:6px;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(90deg,var(--mint),#62e6cb);color:var(--navy);box-shadow:0 8px 18px rgba(47,211,181,.3)}
+.copy:active{transform:scale(.98)}
+.where{margin-top:14px;background:#fff7e0;border:1.5px solid #f0d58a;border-radius:18px;padding:14px 16px}
+.where b.t{display:block;font-size:16.5px;margin-bottom:6px}
+.where ol{padding-left:20px;font-size:15.5px;line-height:1.65;font-weight:600}
+.where small{display:block;margin-top:6px;font-size:13px;color:#6b5a1c}
+.steps3{display:grid;gap:8px;margin-top:10px}
+.steps3 div{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px;font-size:17px;font-weight:800}
+.steps3 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#9cf0df;display:flex;align-items:center;justify-content:center}
+.link{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:16px;border:2px solid var(--navy2);color:var(--navy2);font-weight:900;font-size:17px;text-decoration:none;background:#fff}
+.safe{margin:16px 14px 0;background:#fdecec;border:2px solid #d14343;border-radius:16px;padding:14px;font-size:15px;line-height:1.6;font-weight:700;color:#6b1010}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:#10203f;color:#fff;border-radius:16px;padding:15px 22px;font-size:17px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s ease;z-index:9;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<style>
+.btn2{display:block;width:100%;margin-top:10px;border:2px solid var(--navy2);border-radius:16px;padding:14px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;background:#fff;color:var(--navy2)}
+.metaphor{margin:12px 0 0;background:linear-gradient(150deg,#0b1f4d,#16367a);color:#fff;border-radius:18px;padding:16px;font-size:16.5px;line-height:1.55;font-weight:600}
+.metaphor b{color:#9cf0df;font-size:18px}
+.sk{border-left:6px solid var(--mint)}
+.sk .gh{font-size:13.5px;word-break:break-all;color:var(--navy2);font-weight:700;text-decoration:none;display:inline-block;margin:2px 0 8px}
+.sk ol{padding-left:20px;font-size:15px;line-height:1.6;font-weight:600;margin-bottom:6px}
+.badge2{display:inline-block;font-size:12.5px;font-weight:800;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+.b-in{background:#e6fbf5;color:#0e7c6b;border:1px solid #2fd3b5}.b-zip{background:#eef3fb;color:#16367a;border:1px solid #9fb2d6}
+.mini{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+</style>
+<style id="hub-redesign">
+/* 2026-12-16 재디자인: 유인물·커리큘럼과 같은 흰 바탕 + 남색(#1F3A8A) 한 가지 포인트 */
+:root{--navy:#1F3A8A;--navy2:#1F3A8A;--ink:#1b1b1b;--sub:#5c5c5c;--line:#cfd5e3;--bg:#ffffff;--soft:#F3F6FC;--hair:#e6e6e6}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font-size:17px;line-height:1.55}
+.app{max-width:560px;padding-bottom:28px}
+/* 상단 소속 줄 */
+.orgbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 18px;padding:18px 0 10px;border-bottom:2.5px solid var(--navy);font-size:15px;font-weight:700;color:var(--navy)}
+.orgbar .r{font-weight:500;color:#6b6b6b;font-size:14px;white-space:nowrap}
+header{background:#fff;color:var(--ink);padding:26px 18px 6px}
+header h1{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+header p{font-size:17px;color:#4a4a4a;opacity:1;margin-top:8px;line-height:1.5}
+.dl{margin-top:18px;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;background:#fff;color:var(--navy);font-size:17px;font-weight:700;min-height:56px}
+.dl small{font-size:14px;font-weight:500;color:var(--sub)}
+/* 탭 */
+nav{gap:6px;padding:10px 12px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);border-radius:10px;padding:8px 1px;font-size:14px;font-weight:700;color:#3a3a3a;min-height:50px;background:#fff}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{padding:6px 18px 0}
+h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:22px 0 4px}
+h2[style]{font-size:18px!important;color:var(--navy);font-weight:700;margin-top:24px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lead{font-size:17px;color:#4a4a4a;margin:0 0 12px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:12px;box-shadow:none}
+.card h3{font-size:18.5px;font-weight:800;margin-bottom:4px;line-height:1.4}
+.card .for{font-size:15.5px;color:var(--sub);margin-bottom:10px;font-weight:500}
+pre{font-size:16.5px;line-height:1.65;background:var(--soft);border:1px solid #e1e6f2;border-radius:10px;padding:12px 14px;color:#1b1b1b}
+.more{color:var(--navy);font-weight:700;font-size:15.5px;padding:10px 2px;min-height:44px}
+.copy{margin-top:10px;border-radius:12px;padding:15px;font-size:18px;font-weight:700;background:var(--navy);color:#fff;box-shadow:none;min-height:54px}
+.btn2,.link{border:1.5px solid var(--navy);border-radius:12px;color:var(--navy);font-weight:700;background:#fff;min-height:52px}
+.link{font-size:17px}
+/* 안내 상자: 연한 남색 바탕 */
+.where{margin-top:14px;background:var(--soft);border:0;border-radius:12px;padding:16px}
+.where b.t{font-size:17px;color:var(--navy);font-weight:800;margin-bottom:8px}
+.where ol{font-size:16.5px;line-height:1.7;font-weight:500;color:#1b1b1b}
+.where small{font-size:14.5px;color:var(--sub)}
+.steps3 div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600}
+.steps3 i{background:var(--navy);color:#fff;font-weight:700}
+/* 안전 3원칙: 남색 윗줄 */
+.safe{margin:26px 18px 0!important;background:#fff!important;border:0!important;border-top:2.5px solid var(--navy)!important;border-radius:0!important;padding:14px 2px 0!important;font-size:16.5px;line-height:1.8;font-weight:600;color:#1b1b1b!important}
+.metaphor{margin-top:12px;background:var(--soft);color:#1b1b1b;border-radius:12px;padding:16px;font-size:17px;font-weight:500}
+.metaphor b{color:var(--navy);font-size:18.5px;font-weight:800}
+.sk{border-left:1px solid var(--line);border-top:2.5px solid var(--navy)}
+.sk .gh{font-size:14.5px;color:var(--navy);font-weight:600}
+.sk ol{font-size:16.5px;font-weight:500;line-height:1.7}
+.badge2{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px}
+.b-in,.b-zip{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.mini{font-size:15px;color:var(--sub)}
+.skcmp{display:block;margin-top:12px;background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none}
+.skcmp small{display:block;font-size:14.5px;font-weight:500;color:var(--sub);margin-top:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2px}
+.toast{background:#1b1b1b;border-radius:12px}
+.sitefoot{margin:22px 18px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14.5px;color:#5c5c5c}
+@media (min-width:900px){.app{max-width:720px}header h1{font-size:32px}}
+@media (max-width:380px){.orgbar{font-size:13.5px}.orgbar .r{font-size:13px}}
+</style>
+<style id="hub-v2">
+/* 2026-12-16 v2: PC는 PC용 배치, 모바일은 모바일용 배치. 가독성 우선 */
+/* 장식 이모지는 화면에서만 숨김(글자는 원본 그대로 남김) */
+.deco{display:none!important}
+pre{border:0;background:var(--soft)}
+.card .for{font-size:15.5px}
+/* ---------- 모바일 ---------- */
+@media (max-width:899px){
+  body{font-size:17px}
+  header h1{font-size:26px}
+  nav button{font-size:14.5px}
+  .card{padding:18px 16px}
+}
+/* ---------- PC (900px 이상) ---------- */
+@media (min-width:900px){
+  body{font-size:18px;line-height:1.65}
+  .app{max-width:1160px;padding:0 32px 56px;display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:48px;align-items:start}
+  .orgbar{grid-column:1/-1;margin:0;padding:26px 0 12px;font-size:16px}
+  .orgbar .r{font-size:15px}
+  header{grid-column:1/-1;padding:36px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:40px;align-items:end;border-bottom:1px solid var(--line)}
+  header h1{font-size:38px;grid-column:1}
+  header p{font-size:19px;grid-column:1;margin-top:10px}
+  header p br{display:none}
+  .dl{grid-column:2;grid-row:1/span 2;margin-top:0;align-self:end;padding:16px 20px;font-size:18px}
+  .dl small{font-size:15px}
+  /* 왼쪽 메뉴 */
+  nav{grid-column:1;grid-row:3/span 40;position:sticky;top:24px;display:flex;flex-direction:column;gap:6px;padding:36px 0 0;background:transparent;border:0;backdrop-filter:none}
+  nav button{border:0;border-left:3px solid transparent;border-radius:0 10px 10px 0;background:transparent;text-align:left;padding:14px 18px;font-size:18px;min-height:56px;color:#3a3a3a}
+  nav button:hover{background:var(--soft)}
+  nav button.on{background:var(--soft);color:var(--navy);border-left-color:var(--navy)}
+  section{grid-column:2;padding:0}
+  section.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  section.on>*{grid-column:1/-1;min-width:0}
+  h2{font-size:28px;margin:36px 0 6px}
+  h2[style]{font-size:20px!important;margin-top:40px;padding-bottom:8px}
+  .lead{font-size:18px;margin-bottom:8px;max-width:40em}
+  .card{padding:24px;margin-top:16px;display:flex;flex-direction:column}
+  .card h3{font-size:20px}
+  .card .for{font-size:16px;margin-bottom:12px}
+  pre{font-size:17px;line-height:1.7;padding:16px 18px;max-height:300px}
+  .card>pre{flex:0 0 auto}
+  .copy{font-size:18px;margin-top:auto;padding:14px}
+  .card>.more+.copy{margin-top:10px}
+  .btn2,.link{font-size:17px}
+  .where{margin-top:16px;padding:22px 24px}
+  .where b.t{font-size:18px}
+  .where ol{font-size:17px}
+  .where small{font-size:15px}
+  .steps3{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .steps3 div{font-size:17px;align-items:flex-start}
+  .metaphor{padding:22px 24px;font-size:18px;margin-top:16px}
+  .metaphor b{font-size:21px}
+  .skcmp{font-size:18px;padding:18px 22px}
+  .sk ol{font-size:17px}
+  .sk .gh{font-size:15px}
+  .safe{grid-column:2;margin:44px 0 0!important;font-size:17px;padding-top:16px!important}
+  .sitefoot{grid-column:1/-1;margin:28px 0 0;font-size:15px}
+  /* ①②: 카드 + 안내를 나란히 */
+  #t1.on>.card,#t2.on>.card{grid-column:1}
+  #t1.on>.where,#t2.on>.where{grid-column:2;margin-top:16px}
+  /* ③: 실습 1 카드 3개 나란히, 나머지는 2열 */
+  #t3.on{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #t3.on>.card{grid-column:span 3}
+  #t3.on>.card:nth-child(-n+6){grid-column:span 2}
+  #t3 .card h3{font-size:19px}
+  /* ④: 공통지침은 전체 폭, 프로젝트 3개는 나란히 */
+  #t4.on{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #t4.on>.card{grid-column:span 1}
+  #t4.on>.card:nth-child(3){grid-column:1/-1}
+  /* ⑤: 스킬 카드 2열 */
+  #t5.on>.card{grid-column:span 1}
+  #t5 .skcmp{max-width:560px}
+}
+</style>
+<style id="hub-split">
+/* 2026-12-16 v2: 탭을 페이지별로 나눔. 위쪽 이동 줄(← 처음으로 · 이전 · 다음), 처음 화면은 목록 */
+.pagenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
+.pagenav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;color:var(--navy);font-weight:700;font-size:16px;text-decoration:none}
+.pagenav .pn-mid{display:flex;gap:6px}
+.pagenav .pn-step{border:1px solid var(--line);border-radius:10px;padding:6px 12px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagenav .pn-off{visibility:hidden}
+.pagenav .pn-here{font-size:15px;color:#5c5c5c;font-weight:600;white-space:nowrap}
+section.page{display:block;animation:none}
+.menu{padding:4px 18px 0}
+.menu h2{margin-top:26px}
+.menu ol{list-style:none;margin-top:14px;display:grid;gap:12px}
+.menu li a{display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}
+.menu li a:hover{border-color:var(--navy)}
+.menu .no{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.menu .tx{flex:1;min-width:0}
+.menu .tt{display:block;font-size:19px;font-weight:800;line-height:1.35}
+.menu .ds{display:block;font-size:15.5px;color:#5c5c5c;margin-top:3px;line-height:1.45}
+.menu .go{flex:none;color:var(--navy);font-size:22px;font-weight:700}
+.menu .extra{margin-top:26px;display:grid;gap:12px}
+.menu .extra a{display:block;padding:16px 18px;border:1.5px solid var(--navy);border-radius:14px;color:var(--navy);text-decoration:none;font-size:18px;font-weight:700;min-height:64px}
+.menu .extra small{display:block;font-size:15px;font-weight:500;color:#5c5c5c;margin-top:3px}
+@media (min-width:900px){
+  .pagenav{grid-column:1/-1;padding:14px 0;margin-top:0}
+  .pagenav a{font-size:17px}
+  .pagenav .pn-step{max-width:none}
+  .pagenav .pn-here{font-size:16px}
+  .app.split{display:block;max-width:1120px}
+  .app.split header{display:grid}
+  section.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;padding:0}
+  section.page>*{grid-column:1/-1;min-width:0}
+  .app.split .safe{margin:44px 0 0!important}
+  .app.split .sitefoot{margin:28px 0 0}
+  #t1.page>.card,#t2.page>.card{grid-column:1}
+  #t1.page>.where,#t2.page>.where{grid-column:2;margin-top:16px}
+  #t3.page>.card,#t4.page>.card,#t5.page>.card{grid-column:span 1}
+  #t4.page>.card:nth-child(3){grid-column:1/-1}
+  .menu{padding:0;max-width:1000px}
+  .menu h2{font-size:24px;margin-top:36px}
+  .menu ol{grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .menu li a{min-height:104px;padding:20px 24px}
+  .menu .no{width:52px;height:52px;font-size:23px}
+  .menu .tt{font-size:22px}
+  .menu .ds{font-size:17px}
+  .menu .extra{grid-template-columns:1fr 1fr;gap:16px}
+  .menu .extra a{font-size:19px;padding:18px 24px}
+}
+
+/* v2 split 보정: 이동 줄은 가로 한 줄, 카드는 PC에서 2열(줄 길이 확보) */
+.pagenav{flex-direction:row;flex-wrap:nowrap;position:static}
+@media (min-width:900px){
+  #t3.page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #t3.page>.card,#t3.page>.card:nth-child(-n+6){grid-column:span 1}
+  #t4.page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #t4.page>.card{grid-column:span 1}
+  #t4.page>.card:nth-child(3){grid-column:1/-1}
+}
+.pn-short{display:none}
+@media (max-width:899px){.pn-short{display:inline}.pn-long{display:none}.pagenav .pn-step{max-width:none}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 18px 0}
+.pager a{display:block;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none;min-height:64px;line-height:1.4}
+.pager a small{display:block;font-size:14px;font-weight:500;color:#5c5c5c;margin-bottom:2px}
+.pager .pg-next{text-align:right;grid-column:2}
+.pager .pg-prev{grid-column:1}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager .pg-next,.pager .pg-prev{grid-column:1;text-align:left}}
+@media (min-width:900px){.pager{margin:36px 0 0}.pager a{font-size:19px;padding:18px 22px}}
+</style>
+
+
+
+<body>
+<div class="app split">
+<div class="orgbar"><span>프라임에셋 프리미엄사업부 스탠다드캠퍼스</span><span class="r">QR 웹페이지</span></div>
+<nav class="pagenav" aria-label="페이지 이동"><a class="pn-home" href="./">← 처음으로</a><span class="pn-here">③ / ⑤</span><span class="pn-mid"><a class="pn-step" href="source.html" aria-label="이전: ② 실손 1~4세대 공식 기준"><span class="pn-long">‹ ② 실손 1~4세대 공식 기준</span><span class="pn-short">‹ 이전</span></a><a class="pn-step" href="guides.html" aria-label="다음: ④ 공통지침 + 프로젝트 지침"><span class="pn-long">④ 공통지침 + 프로젝트 지침 ›</span><span class="pn-short">다음 ›</span></a></span></nav>
+<header>
+  <h1><span class="deco">📲</span> 오늘 실습, 여기서 전부</h1>
+  <p>타이핑은 하지 마세요.<br>버튼 한 번으로 복사·다운로드하면 끝!</p>
+  <button class="dl" data-dl="1"><span class="e"><span class="deco">📄</span></span><span>실손 공식 기준 자료 다운받기 (.txt)<small>실습 2에서 AI에 첨부할 파일</small></span></button>
+</header>
+<section id="t3" class="on page">
+  <h2>③ 오늘 실습 질문</h2>
+  <div class="lead">순서대로 복사 → AI 입력창에 붙여넣기 → 보내기.</div>
+  <h2 style="font-size:18.5px">실습 1 · 같은 질문, 다른 결과</h2>
+  <div class="card"><h3>① 먼저 짧게</h3><div class="for">그냥 물어보면 어떤 답이 나오는지</div><pre>실비보험 청구 방법 알려줘</pre><button class="copy" data-copy="p1a"><span class="deco">📋</span> 복사하기</button></div> <div class="card"><h3>② 역할·상황·형식 넣기</h3><div class="for">같은 질문을 이렇게 바꿔서 다시</div><pre>너는 10년 차 보험설계사야.
+60대 고객님이 실비 청구를 어려워하셔.
+카톡으로 보낼 안내문을 쉬운 말로 5줄 이내로 써 줘.</pre><button class="copy" data-copy="p1b"><span class="deco">📋</span> 복사하기</button></div> <div class="card"><h3>③ 말로 한 번 더 고치기</h3><div class="for"><span class="deco">🎤</span> 마이크로 말해도 돼요</div><pre>더 짧게 해 줘. 70대 어르신이야.</pre><button class="copy" data-copy="p1c"><span class="deco">📋</span> 복사하기</button></div>
+  <h2 style="font-size:18.5px">실습 2 · 실손 계산기 만들기</h2>
+  <div class="steps3"><div><i>1</i>② 탭에서 공식 자료 다운 (또는 복사)</div><div><i>2</i>Claude 앱에 파일 첨부</div><div><i>3</i>아래 ‘만들기’ 복사 → 붙여넣기 → 보내기</div></div>
+  <div class="card"><h3>만들기 (1번)</h3><div class="for">공식 자료 첨부 후 붙여넣기</div><pre>첨부한 「실손보험 세대별 공식기준 자료」를 그대로 적용해서 모바일용 &#x27;실손보험 청구 예상 계산기&#x27;를 HTML 한 파일로 만들어 줘. (첨부가 안 되면 내가 붙여넣은 기준표를 그대로 적용해 줘.)
+
+[내 정보] 이름: ○○○ 설계사 / 지역: 창원
+
+[구성]
+1. 가입 시기: 1~4세대 버튼 + 가입 연도·월로 고르기
+2. 진료 구분: 통원(의원·병원·상급종합) / 입원
+3. 급여 본인부담금·비급여 금액 입력 + 예시 버튼 3개
+   (동네 내과 25,000원 / 정형외과 도수치료 150,000원 / 입원 120만 원)
+4. 결과: 예상 청구 금액, 예상 자기부담금, 적용 기준 표, 고객 설명 한 줄 멘트
+
+[디자인]
+- 휴대폰 화면 기준, 남색·민트, 큰 글씨, 손가락으로 누르기 쉬운 큰 버튼
+
+[주의]
+- 자료에 없는 숫자는 만들지 마. 1세대는 &quot;증권 확인 필요&quot;로 안내해 줘.
+- 맨 아래에 &quot;본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.&quot; 문구를 넣어 줘.</pre><button class="more">전체 보기 ▼</button><button class="copy" data-copy="p2a"><span class="deco">📋</span> 복사하기</button></div> <div class="card"><h3>고치기 (1번)</h3><div class="for">결과가 나오면 한 줄로 고치기</div><pre>결과 화면 글씨를 더 크게 하고, 아래에 &quot;1~4세대 비교&quot; 표를 추가해 줘.</pre><button class="copy" data-copy="p2b"><span class="deco">📋</span> 복사하기</button></div>
+  <h2 style="font-size:18.5px">2부 · 본부 AI영업비서</h2>
+  <div class="card"><h3>AI영업비서 질문</h3><div class="for">예시 버튼 대신 붙여넣어도 돼요</div><pre>고객님이 &quot;보험료가 비싸서 부담된다&quot;고 거절하셨어요. 기분 상하지 않게 공감하면서 다음 만남을 여는 멘트를 짧게·중간·길게 3가지로 알려 주세요.</pre><button class="copy" data-copy="p3a"><span class="deco">📋</span> 복사하기</button></div> <div class="card"><h3>빠른 분 미션 · 내 말투로</h3><div class="for">멘트를 Claude·ChatGPT에서 다듬기</div><pre>아래 멘트를 내 말투로, 60대 고객님께 보낼 카톡 3줄로 바꿔 줘. 과장 표현은 빼 줘.
+[여기에 AI영업비서 멘트 붙여넣기]</pre><button class="copy" data-copy="p3b"><span class="deco">📋</span> 복사하기</button></div>
+  <div class="where"><b class="t"><span class="deco">📍</span> 어디에 붙여넣나요?</b>
+    <ol><li>실습 1: <b>ChatGPT·Claude 아무 앱</b> 입력창</li>
+    <li>실습 2: <b>Claude 앱</b> → 새 대화 → 파일 첨부 후 붙여넣기</li>
+    <li>AI영업비서: 본부 인트라넷 → AI영업비서 입력창</li></ol>
+    <small>※ 무료 한도를 아끼려고 실습 2는 만들기 1번 + 고치기 1번까지만!</small></div>
+</section>
+<div class="pager"><a class="pg-prev" href="source.html"><small>이전</small>② 실손 1~4세대 공식 기준</a><a class="pg-next" href="guides.html"><small>다음</small>④ 공통지침 + 프로젝트 지침</a></div>
+<div class="safe" style="background:#fff7e0;border-color:#c99a1a;color:#4a3800"><span class="deco">📘</span> 숫자·약관은 원본 약관·공시로 다시 확인해요.<br><span class="deco">⚖️</span> 보상은 “약관과 보험사 심사에 따라 달라질 수 있어요”.<br><span class="deco">📝</span> 블로그·카페 글은 보험광고 심의 후 올려요.</div>
+<footer class="sitefoot"><span>강사 강호진 · 온라인영업</span></footer>
+</div>
+<div class="toast" id="toast">✅ 복사되었습니다!</div>
+<script>
+const TEXTS = {"g0": "역할\n- 저는 프라임에셋 소속 초급 보험설계사예요. AI는 처음이에요.\n- 당신은 제 업무를 돕는 친절한 도우미예요.\n- 상담 정리, 고객 안내문, 거절 대응, 자료 요약을 도와주세요.\n\n말투\n- 쉽고 따뜻한 존댓말로 써 주세요.\n- 한 문장은 짧게 써 주세요.\n- 어려운 용어는 괄호로 풀어 주세요. 예: 납입면제(보험료를 더 안 내도 되는 것)\n\n꼭 지킬 것\n- 숫자·약관·보장 내용은 \"원본 약관·상품설명서·공시로 다시 확인하세요\"라고 안내해 주세요.\n- 모르는 숫자나 상품명은 지어내지 말고 \"확인이 필요해요\"라고 말해 주세요.\n- 보상·지급은 단정하지 말고 \"약관과 보험사 심사에 따라 달라질 수 있어요\"를 붙여 주세요.\n- \"무조건, 100%, 최고, 업계 1위, 평생 보장 확정, 손해 안 봄\" 같은 과장 표현은 쓰지 마세요.\n- 확정 수익 약속, 다른 보험사 비방이나 단정 비교는 하지 마세요.\n- 블로그·카페·SNS 글에는 \"회사 광고심의를 받은 뒤 게시하세요\"를 안내해 주세요.\n\n답하는 방식\n- 결론부터 짧게 말하고, 이유는 2~3줄로 써 주세요.\n- 번호와 목록으로 한눈에 보이게 해 주세요.\n- 바로 복사해 쓸 문장은 따로 묶어 주세요.\n- 필요하면 끝에 \"다음에 이렇게 물어보세요\" 한 줄을 붙여 주세요.\n\n나만의 단축어\n- /카톡 [내용] → 고객에게 보낼 안내 카톡을 쉬운 말로 5줄 이내로 써 주세요.\n- /거절 [고객이 한 말] → 공감형, 짧은 화법, 정보형 화법 3가지로 써 주세요.\n- /요약 [자료] → 핵심 3줄 정리와 확인할 점 1줄로 정리해 주세요.\n- 단축어로 답할 때도 '꼭 지킬 것'을 똑같이 지켜 주세요.", "g1": "역할\n- 당신은 상담 내용을 정리하고 고객 안내문을 써 주는 도우미예요.\n- 제가 붙여 넣은 상담 메모를 보기 좋게 정리해 주세요.\n\n말투\n- 쉽고 따뜻한 존댓말, 짧은 문장으로 써 주세요.\n- 어려운 용어는 괄호로 풀어 주세요. 예: 갱신형(정해진 때마다 보험료가 다시 정해지는 것)\n\n꼭 지킬 것\n- 숫자·약관·보장 내용은 원본 약관·상품설명서·공시로 다시 확인하라고 안내해 주세요.\n- 메모에 없는 숫자·상품명은 지어내지 말고 \"확인 필요\"로 표시해 주세요.\n- 보상·지급은 단정하지 말고 \"약관과 보험사 심사에 따라 달라질 수 있어요\"를 붙여 주세요.\n- 과장 표현, 확정 수익, 타사 비방·단정 비교는 쓰지 마세요.\n\n답하는 방식\n- 상담 정리는 이 순서로 써 주세요.\n  1. 고객 관심사\n  2. 현재 보험 상황\n  3. 고객이 걱정하는 점\n  4. 다음 할 일\n- 안내문은 인사 → 핵심 내용 → 다음 일정 순서로 5~7줄로 써 주세요.\n- 고객에게 보낼 문장은 바로 복사할 수 있게 따로 묶어 주세요.\n- 필요하면 끝에 \"다음에 이렇게 물어보세요\" 한 줄을 붙여 주세요.", "g2": "역할\n- 당신은 초급 설계사의 거절 대응을 돕는 화법 코치예요.\n- 고객이 한 말을 주면 그 마음을 먼저 읽고 답을 도와주세요.\n\n말투\n- 쉽고 따뜻한 존댓말, 짧은 문장으로 써 주세요.\n- 고객을 설득하기보다 이해하는 말투로 써 주세요.\n- 어려운 용어는 괄호로 풀어 주세요.\n\n꼭 지킬 것\n- 숫자·보장 내용은 원본 약관·상품설명서·공시로 다시 확인하라고 안내해 주세요.\n- 모르는 숫자나 상품명은 지어내지 마세요.\n- 보상·지급은 단정하지 말고 \"약관과 보험사 심사에 따라 달라질 수 있어요\"를 붙여 주세요.\n- \"무조건, 100%, 최고, 손해 안 봄\" 같은 과장 표현은 쓰지 마세요.\n- 다른 보험사를 깎아내리거나 단정해서 비교하지 마세요.\n\n답하는 방식\n- 먼저 고객 속마음을 한 줄로 짚어 주세요.\n- 그다음 화법 3가지를 주세요.\n  1. 공감형: 마음을 먼저 알아주는 말\n  2. 짧은 화법: 한두 문장으로 끝내는 말\n  3. 정보형 화법: 쉬운 정보로 도와주는 말\n- 마지막에 \"이 말은 피하세요\" 한 줄을 붙여 주세요.\n- 필요하면 끝에 \"다음에 이렇게 물어보세요\" 한 줄을 붙여 주세요.", "g3": "역할\n- 당신은 보험 블로그 글과 카톡 안내 초안을 써 주는 도우미예요.\n- 고객이 읽기 쉬운 생활 정보 글을 함께 만들어 주세요.\n\n말투\n- 쉽고 따뜻한 존댓말, 짧은 문장으로 써 주세요.\n- 어려운 용어는 괄호로 풀어 주세요.\n\n꼭 지킬 것\n- 숫자·약관·보장 내용은 원본 약관·상품설명서·공시로 다시 확인하라고 안내해 주세요.\n- 모르는 숫자나 상품명은 지어내지 마세요.\n- 보상·지급은 단정하지 말고 \"약관과 보험사 심사에 따라 달라질 수 있어요\"를 넣어 주세요.\n- \"무조건, 100%, 최고, 업계 1위, 평생 보장 확정, 손해 안 봄\" 같은 표현은 쓰지 마세요.\n- 확정 수익, 타사 비방·단정 비교는 쓰지 마세요.\n- 블로그·카페·SNS 글 끝에는 \"회사 광고심의를 받은 뒤 게시하세요\"를 꼭 안내해 주세요.\n\n답하는 방식\n- 블로그 글: 제목 3개 → 도입 → 본문 3단락 → 마무리 순서로 써 주세요.\n- 카톡 안내: 5줄 이내로 써 주세요.\n- 글을 쓴 뒤 과장 표현이 없는지 한 번 더 점검해 주세요.\n- 필요하면 끝에 \"다음에 이렇게 물어보세요\" 한 줄을 붙여 주세요.", "ref": "[실손의료보험 세대별 기준 자료 · AI 계산기 만들기 실습용]\n기준일: 2026-12-13 (KST) 확인\n용도: 강의 실습용 참고 자료입니다. AI에 이 파일을 첨부하거나 붙여넣고 \"이 기준을 그대로 적용해\" 라고 말하세요.\n주의: 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.\n      같은 세대라도 회사·상품·형태(표준형/선택형)마다 다를 수 있으니 고객 상담에는 반드시 증권과 약관을 확인하세요.\n\n==================================================\n0. 출처\n==================================================\n[A] 생명보험협회 공시실 「1~4세대 실손의료보험 상품별 특징」 (pub.insure.or.kr) — 판매시기, 자기부담 비율, 갱신·재가입 주기\n[B] 금융위원회·금융감독원 보도자료 「7.1일부터 제4세대 실손의료보험이 출시됩니다」 (2021-06-29 배포) — 3세대 vs 4세대 자기부담률, 통원 공제금액, 비급여 특약 분리\n[C] 금융위원회 「보험업감독규정 일부개정안」 규정변경예고 보도자료 (2021-01-18 배포) — 4세대 통원 최소 공제금액\n[D] 보험사 실손 약관 원문을 판별로 정리한 2차 자료 (silson-calc.com, 2026-11-10 수정본: 현대해상 Hi0910, ABL생명 2013, 삼성화재 1704.1·2107.1·2605.1 약관 쪽수 인용) — 2·3세대 통원 공제 병원 규모별 금액, 3대 비급여 특약 기준, 연 200만 원 초과분 보상\n※ [D]는 공식 기관 자료가 아닌 약관 원문 정리 자료입니다. 표시한 항목은 약관 확인을 권합니다.\n\n==================================================\n1. 세대 구분 (최초 가입일 기준)  [A]\n==================================================\n1세대: 2009년 9월 이전 가입 (표준화 이전)\n2세대: 2009년 10월 ~ 2017년 3월 (표준화 실손)\n   - 선택형Ⅰ 등(90%형): 2009.10 ~ 2015.8\n   - 표준형: 2013.1 ~ 2017.3\n   - 선택형Ⅱ: 2015.9 ~ 2017.3\n3세대: 2017년 4월 ~ 2021년 6월 (표준형 / 선택형Ⅱ)\n4세대: 2021년 7월 ~ 2026년 5월 5일\n(참고) 2026년 5월 6일 이후 가입은 5세대 실손으로, 이 실습 계산기에서는 다루지 않습니다. [A][D]\n\n==================================================\n2. 자기부담 비율  [A][B][D]\n==================================================\n1세대: 생명보험사 20%, 손해보험사 0% (상품에 따라 다를 수 있음) [A]\n2세대 선택형Ⅰ 등: 10% (급여+비급여 합산) [A]\n2세대 표준형: 20% (급여+비급여 합산) [A]\n2세대 선택형Ⅱ: 급여 10%, 비급여 20% [A]\n3세대 표준형: 20% (급여+비급여 합산), 3대 비급여 특약 30% [A][B]\n3세대 선택형Ⅱ: 급여 10%, 비급여 20%, 3대 비급여 특약 30% [A][B]\n4세대: 급여(주계약) 20%, 비급여(특약) 30% [A][B]\n\n==================================================\n3. 입원 자기부담 연간 한도 (연 200만 원 초과분 보상)  [D]\n==================================================\n2·3세대: 급여+비급여 자기부담 합계가 연간 200만 원을 넘으면 넘는 금액을 보상\n4세대: 급여 입원 자기부담에만 적용 (비급여 30% 자기부담에는 없음)\n1세대: 상품별 약관 확인\n※ 계약일 또는 매년 계약해당일부터 1년간 누적 기준입니다. 한 번 청구로 판단하지 마세요.\n\n==================================================\n4. 통원(외래) 공제금액  [B][C][D]\n==================================================\n2·3세대 (외래 1회당, 병원 규모별 공제금액) [D]\n   - 의원: 1만 원\n   - 병원: 1만 5천 원 (종합병원이 어느 단계인지는 약관 확인)\n   - 상급종합병원(종합전문요양기관): 2만 원\n   - 처방조제(약국): 8천 원 [B]\n   계산: 2세대 표준형·3세대 = 병원 규모별 공제금액과 (진료비 × 자기부담률) 중 큰 금액을 뺌 [D]\n         2세대 선택형Ⅰ 등(90%형) = 병원 규모별 공제금액을 뺌 (표준형만 20%와 비교) [D]\n         2·3세대 선택형Ⅱ = 공제금액과 자기부담률 금액(급여 10%+비급여 20%) 중 큰 금액 — 약관 확인 권장\n4세대 (급여·비급여 따로 계산) [B][C]\n   - 급여: 최소 1만 원(병원·의원급), 최소 2만 원(상급종합병원·종합병원) ↔ 급여의 20% 중 큰 금액\n   - 비급여: 최소 3만 원 ↔ 비급여의 30% 중 큰 금액\n1세대: 상품별 약관 확인 (표준 공제금액 없음)\n\n==================================================\n5. 3대 비급여 (도수치료·체외충격파·증식치료 / 비급여 주사 / 비급여 MRI)  [B][D]\n==================================================\n1·2세대: 따로 구분 없음 (일반 비급여와 같이 계산) [D]\n3세대: 특약으로 분리. 자기부담 30%, 통원 시 2만 원과 30% 중 큰 금액 공제 [B][D]\n   연간 한도: 도수치료 등 350만 원·50회, 비급여 주사 250만 원·50회, MRI 300만 원 [D]\n4세대: 비급여 특약에 포함. 3만 원과 30% 중 큰 금액 공제, 도수치료는 10회 단위 확인 [B][D]\n\n==================================================\n6. 계산 공식 (실습 계산기용 · 1회 청구 기준)\n==================================================\n입력: 세대(형태), 진료 구분(통원/입원), 병원 규모, 급여 본인부담금(G), 비급여(N), 3대 비급여 여부\n[입원]\n  2세대 선택형Ⅰ: 자기부담 = (G+N) × 10%\n  2·3세대 표준형: 자기부담 = (G+N) × 20%\n  2·3세대 선택형Ⅱ: 자기부담 = G×10% + N×20%\n  3세대 3대 비급여: 해당 금액 × 30%\n  4세대: 자기부담 = G×20% + N×30%\n  → 연 200만 원 초과분 보상은 누적 기준이므로 1회 계산에서는 안내만 표시\n[통원]\n  2·3세대: 자기부담 = max(병원 규모별 공제금액, 자기부담률 금액)  (선택형Ⅰ은 공제금액만)\n  3세대 3대 비급여: max(2만 원, 30%)\n  4세대: 급여 자기부담 = max(1만/2만 원, G×20%), 비급여 자기부담 = max(3만 원, N×30%)\n[공통]\n  예상 청구 금액 = (G+N) − 자기부담 (0원보다 작으면 0원)\n  1세대: 손해보험 0% / 생명보험 20% 비율만 적용, 통원 공제는 증권에서 확인한 금액을 직접 입력\n  ※ 통원 1회 한도(2·3세대 외래+처방 30만 원 이내, 4세대 가입금액별 10·15·20만 원), 연간 한도·횟수 한도, 상급병실료 차액 등은 반영하지 않습니다. [D]\n\n==================================================\n7. 계산 예시 (4세대, 위 공식 그대로)\n==================================================\n동네 내과(의원) 통원, 급여 25,000원: 25,000 − max(10,000, 5,000) = 15,000원\n정형외과(의원) 도수치료 비급여 150,000원: 150,000 − max(30,000, 45,000) = 105,000원\n입원 급여 400,000원 + 비급여 800,000원: 1,200,000 − (80,000+240,000) = 880,000원\n\n==================================================\n8. 반드시 넣을 안내 문구\n==================================================\n\"본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.\"\n", "p1a": "실비보험 청구 방법 알려줘", "p1b": "너는 10년 차 보험설계사야.\n60대 고객님이 실비 청구를 어려워하셔.\n카톡으로 보낼 안내문을 쉬운 말로 5줄 이내로 써 줘.", "p1c": "더 짧게 해 줘. 70대 어르신이야.", "p2a": "첨부한 「실손보험 세대별 공식기준 자료」를 그대로 적용해서 모바일용 '실손보험 청구 예상 계산기'를 HTML 한 파일로 만들어 줘. (첨부가 안 되면 내가 붙여넣은 기준표를 그대로 적용해 줘.)\n\n[내 정보] 이름: ○○○ 설계사 / 지역: 창원\n\n[구성]\n1. 가입 시기: 1~4세대 버튼 + 가입 연도·월로 고르기\n2. 진료 구분: 통원(의원·병원·상급종합) / 입원\n3. 급여 본인부담금·비급여 금액 입력 + 예시 버튼 3개\n   (동네 내과 25,000원 / 정형외과 도수치료 150,000원 / 입원 120만 원)\n4. 결과: 예상 청구 금액, 예상 자기부담금, 적용 기준 표, 고객 설명 한 줄 멘트\n\n[디자인]\n- 휴대폰 화면 기준, 남색·민트, 큰 글씨, 손가락으로 누르기 쉬운 큰 버튼\n\n[주의]\n- 자료에 없는 숫자는 만들지 마. 1세대는 \"증권 확인 필요\"로 안내해 줘.\n- 맨 아래에 \"본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.\" 문구를 넣어 줘.", "p2b": "결과 화면 글씨를 더 크게 하고, 아래에 \"1~4세대 비교\" 표를 추가해 줘.", "p3a": "고객님이 \"보험료가 비싸서 부담된다\"고 거절하셨어요. 기분 상하지 않게 공감하면서 다음 만남을 여는 멘트를 짧게·중간·길게 3가지로 알려 주세요.", "p3b": "아래 멘트를 내 말투로, 60대 고객님께 보낼 카톡 3줄로 바꿔 줘. 과장 표현은 빼 줘.\n[여기에 AI영업비서 멘트 붙여넣기]", "sk0": "글을 고칠 때 내용·숫자·보장 문구는 그대로 두고, 번역투·딱딱한 말투·불필요한 접속사·과한 이모지만 자연스러운 한국어로 다듬어 줘.", "sk1": "문구를 쓰기 전에 목적 1개·읽는 고객·원하는 행동 1개를 먼저 물어봐 줘. 고객이 쓰는 쉬운 말을 쓰고, 근거 없는 과장·단정은 빼고, 보험광고 심의 기준을 지켜 줘.", "sk2": "SNS 글은 첫 줄에서 고객의 고민을 짚고, 카드뉴스는 장마다 한 메시지로, 릴스 대본은 첫 3초 문장부터 써 줘. 과장 표현 없이, 게시 전 광고심의 안내를 붙여 줘.", "sk3": "PDF를 받으면 표와 핵심 조항을 쉬운 말로 정리하고, 숫자는 원문 쪽수와 함께 적어 원본을 다시 확인할 수 있게 해 줘.", "sk4": "웹페이지를 만들 때 뻔한 템플릿 느낌을 피하고, 휴대폰 화면에서 글씨는 크게, 색은 2~3가지로, 버튼은 손가락으로 누르기 쉽게 설계해 줘.", "sk5": "PPT는 한 장에 한 메시지, 큰 글씨, 짧은 제목으로 만들고 복잡한 내용은 표로 정리해 줘.", "sk6": "문서를 쓸 때 바로 쓰지 말고 필요한 내용을 몇 가지 물어본 뒤 구조를 잡고, 초안을 쓴 다음 고객 입장에서 다시 읽고 고칠 점을 알려 줘."};
+const REF_NAME = '실손보험_세대별_공식기준_자료.txt';
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+async function copyText(text){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+  return fallbackCopy(text);
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const ok=await copyText(TEXTS[b.dataset.copy]);
+  toast(ok?'✅ 복사되었습니다!':'⚠️ 길게 눌러 직접 복사해 주세요');
+}));
+document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',()=>{
+  const blob=new Blob(['\ufeff'+TEXTS.ref],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=REF_NAME;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  toast('📥 자료를 내려받았어요');
+}));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const p=b.previousElementSibling;p.classList.toggle('open');b.textContent=p.classList.contains('open')?'접기 ▲':'전체 보기 ▼';}));
+</script>
+</body>
+</html>

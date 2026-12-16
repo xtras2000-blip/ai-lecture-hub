@@ -115,7 +115,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2p
 .preset{border:1px solid #dfe4f0;background:var(--soft)}
 @media (min-width:960px){
   body{font-size:18px;line-height:1.65}
-  .app{max-width:1120px;padding:0 32px 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .app{max-width:1120px;padding:0 32px 56px}
+  /* 입력·결과만 2열 격자 안에 두어, 고정(sticky) 결과판이 아래 안내문·기준 각주 위로 내려오지 않게 함 */
+  .calcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .calcgrid>*{min-width:0}
   .app>*{min-width:0}
   .orgbar{grid-column:1/-1;margin:0;padding:26px 0 12px;font-size:16px}
   .backlink{grid-column:1/-1;margin:18px 0 0;font-size:16px}
@@ -134,17 +137,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2p
   .preset small{font-size:14.5px}
   .btn{font-size:21px;padding:20px}
   /* 결과 전: 1·2단계 나란히, 3단계는 전체 폭 */
-  .app>.card:nth-child(4){grid-column:1}
-  .app>.card:nth-child(5){grid-column:2}
-  .app>.card:nth-child(6),.app>.card:nth-child(7){grid-column:1/-1}
-  .app>.card:nth-child(6) .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .app>.card:nth-child(6) .field{display:inline-block;width:calc(50% - 10px);vertical-align:top}
-  .app>.card:nth-child(6) .field+.field{margin-left:16px}
+  .calcgrid>.card:nth-child(1){grid-column:1}
+  .calcgrid>.card:nth-child(2){grid-column:2}
+  .calcgrid>.card:nth-child(3),.calcgrid>.card:nth-child(4){grid-column:1/-1}
+  .calcgrid>.card:nth-child(3) .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .calcgrid>.card:nth-child(3) .field{display:inline-block;width:calc(50% - 10px);vertical-align:top}
+  .calcgrid>.card:nth-child(3) .field+.field{margin-left:16px}
   /* 결과 후: 입력은 왼쪽, 결과는 오른쪽 고정 */
-  .app:has(#result.show)>.card:nth-child(4),.app:has(#result.show)>.card:nth-child(5),.app:has(#result.show)>.card:nth-child(6),.app:has(#result.show)>.card:nth-child(7){grid-column:1}
-  .app:has(#result.show)>.card:nth-child(6) .presets{display:flex;flex-direction:column}
-  .app:has(#result.show)>.card:nth-child(6) .field{display:block;width:auto;margin-left:0}
-  #result.show{grid-column:2;grid-row:4/span 4;position:sticky;top:24px;margin-top:24px}
+  .calcgrid:has(#result.show)>.card:nth-child(1),.calcgrid:has(#result.show)>.card:nth-child(2),.calcgrid:has(#result.show)>.card:nth-child(3),.calcgrid:has(#result.show)>.card:nth-child(4){grid-column:1}
+  .calcgrid:has(#result.show)>.card:nth-child(3) .presets{display:flex;flex-direction:column}
+  .calcgrid:has(#result.show)>.card:nth-child(3) .field{display:block;width:auto;margin-left:0}
+  #result.show{grid-column:2;grid-row:1/span 4;position:sticky;top:24px;margin-top:24px}
   .big .amt{font-size:48px}
   .rule{font-size:16.5px}
   .ment{font-size:17.5px}
@@ -161,10 +164,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2p
 <a class="backlink" href="./">← AI 지침 세팅 허브로</a>
 <header>
   <span class="badge"><span class="deco">🧮</span> AI 실습용 샘플</span>
-  <h1>실손보험<br>청구 예상 계산기</h1>
-  <p>가입 시기와 병원비만 넣으면<br>돌려받을 금액을 미리 볼 수 있어요.</p>
+  <h1>실손보험 <br>청구 예상 계산기</h1>
+  <p>가입 시기와 병원비만 넣으면 <br>돌려받을 금액을 미리 볼 수 있어요.</p>
 </header>
 
+<div class="calcgrid">
 <div class="card">
   <div class="step"><i>1</i>언제 가입하셨어요?</div>
   <div class="chips" id="genChips">
@@ -240,6 +244,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2p
   <div class="ment"><b><span class="deco">💬</span> 고객 설명 한 줄 멘트</b><span id="rMent"></span></div>
 </div>
 
+</div>
 <div class="disc"><span class="deco">⚠️</span> 본 계산기는 AI 실습용 참고 계산기입니다. 실제 보험금은 가입 상품의 약관, 특약, 공제 기준 및 보험사 심사에 따라 달라질 수 있습니다.</div>
 <div class="src">기준: 생명보험협회 공시실 「1~4세대 실손의료보험 상품별 특징」, 금융위원회 4세대 실손 보도자료(2021.6.29), 보험사 약관 원문 정리 자료 · 2026-12-13 확인. 1회 청구 기준이며 통원·연간 한도, 횟수 한도, 연 200만 원 초과분 보상은 반영하지 않았습니다.</div>
 <footer class="sitefoot">강사 강호진 · 온라인영업</footer>

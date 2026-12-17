@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>① 실손 계산기 완성본 · 보험설계사 AI 첫걸음</title>
+<title>② 2부 · 실손 계산기 완성본 · 보험설계사 AI 첫걸음</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--navy:#0b1f4d;--navy2:#16367a;--mint:#2fd3b5;--ink:#10203f;--sub:#4a5878;--line:#d6dff0;--bg:#eef3fb}
@@ -257,14 +257,14 @@ section.page{display:block;animation:none}
 <body>
 <div class="app split">
 <div class="orgbar"><span>프라임에셋 프리미엄사업부 스탠다드캠퍼스</span><span class="r">QR 웹페이지</span></div>
-<nav class="pagenav" aria-label="페이지 이동"><a class="pn-home" href="./">← 처음으로</a><span class="pn-here">① / ⑤</span><span class="pn-mid"><span class="pn-step pn-off" aria-hidden="true"></span><a class="pn-step" href="source.html" aria-label="다음: ② 실손 1~4세대 공식 기준"><span class="pn-long">② 실손 1~4세대 공식 기준 ›</span><span class="pn-short">다음 ›</span></a></span></nav>
+<nav class="pagenav" aria-label="페이지 이동"><a class="pn-home" href="./">← 처음으로</a><span class="pn-here">② / ⑤</span><span class="pn-mid"><a class="pn-step" href="practice.html" aria-label="이전: ① 1부 · 질문 바꾸기 & 사진 묻기"><span class="pn-long">‹ ① 1부 · 질문 바꾸기 & 사진 묻기</span><span class="pn-short">‹ 이전</span></a><a class="pn-step" href="source.html" aria-label="다음: ③ 2부 · 공식 기준 & 계산기 만들기"><span class="pn-long">③ 2부 · 공식 기준 & 계산기 만들기 ›</span><span class="pn-short">다음 ›</span></a></span></nav>
 <header>
   <h1><span class="deco">📲</span> 오늘 실습, 여기서 전부</h1>
   <p>타이핑은 하지 마세요. <br>버튼 한 번으로 복사·다운로드하면 끝!</p>
   <button class="dl" data-dl="1"><span class="e"><span class="deco">📄</span></span><span>실손 공식 기준 자료 다운받기 (.txt)<small>실습 2에서 AI에 첨부할 파일</small></span></button>
 </header>
 <section id="t1" class="on page">
-  <h2>① 실손 계산기 완성본</h2>
+  <h2>② 2부 · 실손 계산기 완성본</h2>
   <div class="lead">AI에게 질문 한 번으로 만든 결과예요. 먼저 눌러 보세요.</div>
   <div class="card"><h3><span class="deco">🧮</span> 실손보험 청구 예상 계산기</h3>
     <div class="for">세대 고르기 → 예시 버튼 하나 → 결과 보기</div>
@@ -276,7 +276,7 @@ section.page{display:block;animation:none}
   <div class="where"><b class="t"><span class="deco">📍</span> 이렇게 써 보세요</b>
     <ol><li>위 버튼으로 계산기 열기</li><li>내 세대(가입 연도) 고르기</li><li>예시 버튼 누르고 ‘고객 설명 한 줄’ 읽어 보기</li></ol></div>
 </section>
-<div class="pager"><span></span><a class="pg-next" href="source.html"><small>다음</small>② 실손 1~4세대 공식 기준</a></div>
+<div class="pager"><a class="pg-prev" href="practice.html"><small>이전</small>① 1부 · 질문 바꾸기 & 사진 묻기</a><a class="pg-next" href="source.html"><small>다음</small>③ 2부 · 공식 기준 & 계산기 만들기</a></div>
 <div class="safe" style="background:#fff7e0;border-color:#c99a1a;color:#4a3800"><span class="deco">📘</span> 숫자·약관은 원본 약관·공시로 다시 확인해요.<br><span class="deco">⚖️</span> 보상은 “약관과 보험사 심사에 따라 달라질 수 있어요”.<br><span class="deco">📝</span> 블로그·카페 글은 보험광고 심의 후 올려요.</div>
 <footer class="sitefoot"><span>강사 강호진 · 온라인영업</span></footer>
 </div>
@@ -306,6 +306,10 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   window.scrollTo({top:0,behavior:'smooth'});
 }));
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const p=b.previousElementSibling;p.classList.toggle('open');b.textContent=p.classList.contains('open')?'접기 ▲':'전체 보기 ▼';}));
+</script>
+<script>
+/* ② 페이지를 열면(직접 QR·다음 버튼 포함) 다음 단계까지 열림 */
+(function(){try{var K='ai_lecture_unlocked_step';var c=parseInt(localStorage.getItem(K)||'1',10)||1;localStorage.setItem(K,String(Math.max(c,3)));}catch(e){}})();
 </script>
 </body>
 </html>

@@ -43,6 +43,18 @@ pre.open{max-height:none}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:#10203f;color:#fff;border-radius:16px;padding:15px 22px;font-size:17px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s ease;z-index:9;white-space:nowrap}
 .toast.show{transform:translate(-50%,0)}
 </style>
+<style id="hub-unlock">
+/* 순서대로 열기: 앞 단계를 눌러야 다음 단계가 열림 */
+.menu .pt{display:none}
+.menu a.locked{background:#F5F6F8!important;border-color:#e1e4ea!important;color:#8a8f99!important;cursor:not-allowed;pointer-events:none}
+.menu a.locked .no{background:#c9cdd5!important;color:#fff!important}
+.menu a.locked .tt,.menu a.locked .ds,.menu a.locked small{color:#8a8f99!important}
+.menu a.locked .go{color:#a7acb5!important;font-size:16px}
+.menu a.locked .lockhint{display:block;font-size:14px;font-weight:600;color:#8a8f99;margin-top:4px}
+.menu .extra a.locked{border-color:#e1e4ea!important}
+.footctl{display:inline-flex;gap:12px}
+.footctl button{background:none;border:0;padding:4px 2px;font:inherit;font-size:12.5px;color:#a0a4ad;text-decoration:underline;cursor:pointer}
+</style>
 </head>
 <style>
 .btn2{display:block;width:100%;margin-top:10px;border:2px solid var(--navy2);border-radius:16px;padding:14px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;background:#fff;color:var(--navy2)}
@@ -257,20 +269,20 @@ section.page{display:block;animation:none}
 <main class="menu">
   <h2>오늘 실습 순서</h2>
   <ol>
-    <li><a href="calc-intro.html"><span class="no">①</span><span class="tx"><span class="tt">실손 계산기 완성본</span><span class="ds">AI에게 질문 한 번으로 만든 결과예요. 먼저 눌러 보세요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
-    <li><a href="source.html"><span class="no">②</span><span class="tx"><span class="tt">실손 1~4세대 공식 기준</span><span class="ds">AI가 엉뚱한 숫자를 지어내지 않게, 이 자료를 같이 주세요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
-    <li><a href="practice.html"><span class="no">③</span><span class="tx"><span class="tt">오늘 실습 질문</span><span class="ds">순서대로 복사 → AI 입력창에 붙여넣기 → 보내기.</span></span><span class="go" aria-hidden="true">›</span></a></li>
-    <li><a href="guides.html"><span class="no">④</span><span class="tx"><span class="tt">공통지침 + 프로젝트 지침</span><span class="ds">Claude가 쓴 지침이에요. 한 번 넣어 두면 AI가 늘 기억해요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
-    <li><a href="skills.html"><span class="no">⑤</span><span class="tx"><span class="tt">추천 스킬 7종</span><span class="ds">스킬 = 직원에게 달아 주는 자격증</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="practice.html" data-step="1"><span class="no">①</span><span class="tx"><span class="pt">1부</span><span class="tt">1부 · 질문 바꾸기 &amp; 사진 묻기</span><span class="ds">순서대로 복사 → AI 입력창에 붙여넣기 → 보내기.</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="calc-intro.html" data-step="2"><span class="no">②</span><span class="tx"><span class="pt">2부</span><span class="tt">2부 · 실손 계산기 완성본</span><span class="ds">AI에게 질문 한 번으로 만든 결과예요. 먼저 눌러 보세요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="source.html" data-step="3"><span class="no">③</span><span class="tx"><span class="pt">2부</span><span class="tt">2부 · 공식 기준 &amp; 계산기 만들기</span><span class="ds">AI가 엉뚱한 숫자를 지어내지 않게, 이 자료를 같이 주세요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="guides.html" data-step="4"><span class="no">④</span><span class="tx"><span class="pt">2부</span><span class="tt">2부 · 공통지침 + 프로젝트 지침</span><span class="ds">Claude가 쓴 지침이에요. 한 번 넣어 두면 AI가 늘 기억해요.</span></span><span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="skills.html" data-step="5"><span class="no">⑤</span><span class="tx"><span class="pt">2부</span><span class="tt">2부 · 추천 스킬 7종</span><span class="ds">스킬 = 직원에게 달아 주는 자격증</span></span><span class="go" aria-hidden="true">›</span></a></li>
   </ol>
   <div class="extra">
-    <a href="calculator.html"><span class="deco">🧮</span> 실손보험 청구 예상 계산기 →<small>① 계산기 체험에서 여는 완성본 계산기</small></a>
-    <a href="skill-compare.html"><span class="deco">🔍</span> 스킬 넣기 전 · 후 블로그 글 비교 보기 →<small>같은 명령어로 쓴 두 글을 나란히 보기</small></a>
+    <a href="calculator.html" data-need="2"><span class="deco">🧮</span> 실손보험 청구 예상 계산기 →<small>② 실손 계산기 완성본에서 여는 완성본 계산기</small></a>
+    <a href="skill-compare.html" data-need="5"><span class="deco">🔍</span> 스킬 넣기 전 · 후 블로그 글 비교 보기 →<small>같은 명령어로 쓴 두 글을 나란히 보기</small></a>
   </div>
 </main>
 
 <div class="safe" style="background:#fff7e0;border-color:#c99a1a;color:#4a3800"><span class="deco">📘</span> 숫자·약관은 원본 약관·공시로 다시 확인해요.<br><span class="deco">⚖️</span> 보상은 “약관과 보험사 심사에 따라 달라질 수 있어요”.<br><span class="deco">📝</span> 블로그·카페 글은 보험광고 심의 후 올려요.</div>
-<footer class="sitefoot"><span>강사 강호진 · 온라인영업</span></footer>
+<footer class="sitefoot"><span>강사 강호진 · 온라인영업</span><span class="footctl"><button type="button" id="unlockAll">전체 열기</button><button type="button" id="resetSteps">처음부터</button></span></footer>
 </div>
 <div class="toast" id="toast">✅ 복사되었습니다!</div>
 <script>
@@ -304,6 +316,49 @@ document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{co
 (function(){var M={t1:'calc-intro.html',t2:'source.html',t3:'practice.html',t4:'guides.html',t5:'skills.html','1':'calc-intro.html','2':'source.html','3':'practice.html','4':'guides.html','5':'skills.html'};
 var h=(location.hash||'').replace(/^#/,'').toLowerCase();var q=(new URLSearchParams(location.search).get('tab')||'').toLowerCase();
 var k=M[h]?h:(M[q]?q:null);if(k){location.replace(M[k]);}})();
+</script>
+<script>
+/* 순서대로 열기: localStorage ai_lecture_unlocked_step (기본 1) */
+(function(){
+  var K='ai_lecture_unlocked_step';
+  var NUM=['','①','②','③','④','⑤'];
+  function get(){try{var v=parseInt(localStorage.getItem(K)||'1',10);return (v>=1)?v:1;}catch(e){return 1;}}
+  function set(v){try{localStorage.setItem(K,String(v));}catch(e){}}
+  function lock(a,locked,hint){
+    var h=a.querySelector('.lockhint');
+    if(locked){
+      a.classList.add('locked');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');
+      if(!h){h=document.createElement('span');h.className='lockhint';(a.querySelector('.tx')||a).appendChild(h);}
+      h.textContent='🔒 '+hint;
+      var g=a.querySelector('.go'); if(g){ if(!g.dataset.o) g.dataset.o=g.textContent; g.textContent='🔒'; }
+    }else{
+      a.classList.remove('locked');a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');
+      if(h) h.remove();
+      var g2=a.querySelector('.go'); if(g2&&g2.dataset.o) g2.textContent=g2.dataset.o;
+    }
+  }
+  function render(){
+    var u=get();
+    document.querySelectorAll('.menu a[data-step]').forEach(function(a){
+      var n=+a.dataset.step;
+      lock(a,n>u,n===2?'① 확인 후 열려요':'이전 단계를 누르면 열려요');
+    });
+    document.querySelectorAll('.menu a[data-need]').forEach(function(a){
+      var n=+a.dataset.need;
+      lock(a,u<n,n===2?'② 확인 후 열려요':'⑤ 확인 후 열려요');
+    });
+  }
+  document.querySelectorAll('.menu a[data-step],.menu a[data-need]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(a.classList.contains('locked')){e.preventDefault();e.stopPropagation();return;}
+      if(a.dataset.step){var n=+a.dataset.step;set(Math.max(get(),n+1));}
+    });
+  });
+  document.getElementById('unlockAll').addEventListener('click',function(){set(5);render();});
+  document.getElementById('resetSteps').addEventListener('click',function(){set(1);render();});
+  window.addEventListener('pageshow',render);
+  render();
+})();
 </script>
 </body>
 </html>

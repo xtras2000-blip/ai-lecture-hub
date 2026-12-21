@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⑥ 무료 실용 AI · GPT 숨은 기능 · 보험설계사 AI 첫걸음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#0b1f4d;--navy2:#16367a;--mint:#2fd3b5;--ink:#10203f;--sub:#4a5878;--line:#d6dff0;--bg:#eef3fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word}
+.app{max-width:520px;margin:0 auto;padding-bottom:40px}
+header{background:linear-gradient(150deg,var(--navy),var(--navy2) 60%,#178c86);color:#fff;padding:22px 18px 20px}
+header h1{font-size:25px;font-weight:900;line-height:1.3}
+header p{font-size:15.5px;opacity:.9;margin-top:6px;line-height:1.5}
+.dl{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;border:0;border-radius:16px;padding:14px 16px;background:#fff;color:var(--navy);font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;text-align:left}
+.dl .e{font-size:24px}.dl small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px 10px;background:rgba(238,243,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 1px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.25}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{display:none;padding:4px 14px 0}
+section.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;font-weight:900;margin:16px 4px 4px}
+.lead{font-size:15.5px;color:var(--sub);margin:0 4px 10px;line-height:1.5}
+.card{background:#fff;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 16px rgba(16,32,63,.07)}
+.card h3{font-size:18.5px;font-weight:900;margin-bottom:4px}
+.card .for{font-size:14px;color:var(--sub);margin-bottom:10px;font-weight:600}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.6;background:#f5f8fd;border:1.5px solid var(--line);border-radius:14px;padding:12px;max-height:240px;overflow-y:auto;color:#1c2b4d}
+pre.open{max-height:none}
+.more{background:none;border:0;font-family:inherit;color:var(--navy2);font-weight:800;font-size:14.5px;padding:8px 2px;cursor:pointer}
+.copy{display:block;width:100%;margin-top:6px;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(90deg,var(--mint),#62e6cb);color:var(--navy);box-shadow:0 8px 18px rgba(47,211,181,.3)}
+.copy:active{transform:scale(.98)}
+.where{margin-top:14px;background:#fff7e0;border:1.5px solid #f0d58a;border-radius:18px;padding:14px 16px}
+.where b.t{display:block;font-size:16.5px;margin-bottom:6px}
+.where ol{padding-left:20px;font-size:15.5px;line-height:1.65;font-weight:600}
+.where small{display:block;margin-top:6px;font-size:13px;color:#6b5a1c}
+.steps3{display:grid;gap:8px;margin-top:10px}
+.steps3 div{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px;font-size:17px;font-weight:800}
+.steps3 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#9cf0df;display:flex;align-items:center;justify-content:center}
+.link{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:16px;border:2px solid var(--navy2);color:var(--navy2);font-weight:900;font-size:17px;text-decoration:none;background:#fff}
+.safe{margin:16px 14px 0;background:#fdecec;border:2px solid #d14343;border-radius:16px;padding:14px;font-size:15px;line-height:1.6;font-weight:700;color:#6b1010}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:#10203f;color:#fff;border-radius:16px;padding:15px 22px;font-size:17px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s ease;z-index:9;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<style id="free-ai">
+.fa-sec{padding:6px 18px 0}
+.fa-grid{display:grid;gap:0}
+.tool .tp{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:var(--navy);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.tool h3{font-size:21px}
+.kv{display:grid;gap:8px;margin-top:10px}
+.kv div{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.55}
+.kv b.k{display:block;font-size:14px;color:var(--navy);font-weight:800;margin-bottom:2px}
+.links{display:grid;gap:8px;margin-top:12px}
+.tool .tp{align-self:flex-start}
+.tool .links{margin-top:auto;padding-top:12px}
+@media (min-width:900px){header .jump{grid-column:2;grid-row:1/span 2;align-self:end;margin-bottom:4px} header .jump a{white-space:nowrap}}
+.links .link{margin-top:0}
+.fx h3 .fxn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:17px;margin-right:8px;vertical-align:middle}
+.fx.trap{border-top:3px solid #b3413a}
+.fx.trap h3 .fxn{background:#b3413a}
+.fx .sol{margin-top:10px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.6}
+.fx .sol b.k{display:block;font-size:14px;color:var(--navy);font-weight:800;margin-bottom:2px}
+.fx .why{font-size:16.5px;line-height:1.6;color:#333}
+pre.cp{max-height:none}
+.jump{display:flex;gap:8px;margin-top:14px}
+.jump a{flex:1;text-align:center;border:1.5px solid var(--navy);border-radius:10px;padding:10px 6px;color:var(--navy);font-weight:700;text-decoration:none;font-size:15.5px}
+@media (min-width:900px){
+  .fa-sec{padding:0}
+  .fa-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:24px}
+  .fa-grid>.card{grid-column:span 2}
+  .fa-grid>.card:nth-child(n+4){grid-column:span 3}
+  .fx-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .fx-grid>.fx:nth-child(n+3){grid-column:1/-1}
+}
+</style>
+</head>
+<style>
+.btn2{display:block;width:100%;margin-top:10px;border:2px solid var(--navy2);border-radius:16px;padding:14px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;background:#fff;color:var(--navy2)}
+.metaphor{margin:12px 0 0;background:linear-gradient(150deg,#0b1f4d,#16367a);color:#fff;border-radius:18px;padding:16px;font-size:16.5px;line-height:1.55;font-weight:600}
+.metaphor b{color:#9cf0df;font-size:18px}
+.sk{border-left:6px solid var(--mint)}
+.sk .gh{font-size:13.5px;word-break:break-all;color:var(--navy2);font-weight:700;text-decoration:none;display:inline-block;margin:2px 0 8px}
+.sk ol{padding-left:20px;font-size:15px;line-height:1.6;font-weight:600;margin-bottom:6px}
+.badge2{display:inline-block;font-size:12.5px;font-weight:800;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+.b-in{background:#e6fbf5;color:#0e7c6b;border:1px solid #2fd3b5}.b-zip{background:#eef3fb;color:#16367a;border:1px solid #9fb2d6}
+.mini{font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+</style>
+<style id="hub-redesign">
+/* 2026-12-16 재디자인: 유인물·커리큘럼과 같은 흰 바탕 + 남색(#1F3A8A) 한 가지 포인트 */
+:root{--navy:#1F3A8A;--navy2:#1F3A8A;--ink:#1b1b1b;--sub:#5c5c5c;--line:#cfd5e3;--bg:#ffffff;--soft:#F3F6FC;--hair:#e6e6e6}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font-size:17px;line-height:1.55}
+.app{max-width:560px;padding-bottom:28px}
+/* 상단 소속 줄 */
+.orgbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 18px;padding:18px 0 10px;border-bottom:2.5px solid var(--navy);font-size:15px;font-weight:700;color:var(--navy)}
+.orgbar .r{font-weight:500;color:#6b6b6b;font-size:14px;white-space:nowrap}
+header{background:#fff;color:var(--ink);padding:26px 18px 6px}
+header h1{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+header p{font-size:17px;color:#4a4a4a;opacity:1;margin-top:8px;line-height:1.5}
+.dl{margin-top:18px;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;background:#fff;color:var(--navy);font-size:17px;font-weight:700;min-height:56px}
+.dl small{font-size:14px;font-weight:500;color:var(--sub)}
+/* 탭 */
+nav{gap:6px;padding:10px 12px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);border-radius:10px;padding:8px 1px;font-size:14px;font-weight:700;color:#3a3a3a;min-height:50px;background:#fff}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{padding:6px 18px 0}
+h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:22px 0 4px}
+h2[style]{font-size:18px!important;color:var(--navy);font-weight:700;margin-top:24px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lead{font-size:17px;color:#4a4a4a;margin:0 0 12px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:12px;box-shadow:none}
+.card h3{font-size:18.5px;font-weight:800;margin-bottom:4px;line-height:1.4}
+.card .for{font-size:15.5px;color:var(--sub);margin-bottom:10px;font-weight:500}
+pre{font-size:16.5px;line-height:1.65;background:var(--soft);border:1px solid #e1e6f2;border-radius:10px;padding:12px 14px;color:#1b1b1b}
+.more{color:var(--navy);font-weight:700;font-size:15.5px;padding:10px 2px;min-height:44px}
+.copy{margin-top:10px;border-radius:12px;padding:15px;font-size:18px;font-weight:700;background:var(--navy);color:#fff;box-shadow:none;min-height:54px}
+.btn2,.link{border:1.5px solid var(--navy);border-radius:12px;color:var(--navy);font-weight:700;background:#fff;min-height:52px}
+.link{font-size:17px}
+/* 안내 상자: 연한 남색 바탕 */
+.where{margin-top:14px;background:var(--soft);border:0;border-radius:12px;padding:16px}
+.where b.t{font-size:17px;color:var(--navy);font-weight:800;margin-bottom:8px}
+.where ol{font-size:16.5px;line-height:1.7;font-weight:500;color:#1b1b1b}
+.where small{font-size:14.5px;color:var(--sub)}
+.steps3 div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600}
+.steps3 i{background:var(--navy);color:#fff;font-weight:700}
+/* 안전 3원칙: 남색 윗줄 */
+.safe{margin:26px 18px 0!important;background:#fff!important;border:0!important;border-top:2.5px solid var(--navy)!important;border-radius:0!important;padding:14px 2px 0!important;font-size:16.5px;line-height:1.8;font-weight:600;color:#1b1b1b!important}
+.metaphor{margin-top:12px;background:var(--soft);color:#1b1b1b;border-radius:12px;padding:16px;font-size:17px;font-weight:500}
+.metaphor b{color:var(--navy);font-size:18.5px;font-weight:800}
+.sk{border-left:1px solid var(--line);border-top:2.5px solid var(--navy)}
+.sk .gh{font-size:14.5px;color:var(--navy);font-weight:600}
+.sk ol{font-size:16.5px;font-weight:500;line-height:1.7}
+.badge2{font-size:13px;font-weight:700;border-radius:99px;padding:2px 9px}
+.b-in,.b-zip{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.mini{font-size:15px;color:var(--sub)}
+.skcmp{display:block;margin-top:12px;background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none}
+.skcmp small{display:block;font-size:14.5px;font-weight:500;color:var(--sub);margin-top:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #9fb2e6;outline-offset:2px}
+.toast{background:#1b1b1b;border-radius:12px}
+.sitefoot{margin:22px 18px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14.5px;color:#5c5c5c}
+@media (min-width:900px){.app{max-width:720px}header h1{font-size:32px}}
+@media (max-width:380px){.orgbar{font-size:13.5px}.orgbar .r{font-size:13px}}
+</style>
+<style id="hub-v2">
+/* 2026-12-16 v2: PC는 PC용 배치, 모바일은 모바일용 배치. 가독성 우선 */
+/* 장식 이모지는 화면에서만 숨김(글자는 원본 그대로 남김) */
+.deco{display:none!important}
+pre{border:0;background:var(--soft)}
+.card .for{font-size:15.5px}
+/* ---------- 모바일 ---------- */
+@media (max-width:899px){
+  body{font-size:17px}
+  header h1{font-size:26px}
+  nav button{font-size:14.5px}
+  .card{padding:18px 16px}
+}
+/* ---------- PC (900px 이상) ---------- */
+@media (min-width:900px){
+  body{font-size:18px;line-height:1.65}
+  .app{max-width:1160px;padding:0 32px 56px;display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:48px;align-items:start}
+  .orgbar{grid-column:1/-1;margin:0;padding:26px 0 12px;font-size:16px}
+  .orgbar .r{font-size:15px}
+  header{grid-column:1/-1;padding:36px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:40px;align-items:end;border-bottom:1px solid var(--line)}
+  header h1{font-size:38px;grid-column:1}
+  header p{font-size:19px;grid-column:1;margin-top:10px}
+  header p br{display:none}
+  .dl{grid-column:2;grid-row:1/span 2;margin-top:0;align-self:end;padding:16px 20px;font-size:18px}
+  .dl small{font-size:15px}
+  /* 왼쪽 메뉴 */
+  nav{grid-column:1;grid-row:3/span 40;position:sticky;top:24px;display:flex;flex-direction:column;gap:6px;padding:36px 0 0;background:transparent;border:0;backdrop-filter:none}
+  nav button{border:0;border-left:3px solid transparent;border-radius:0 10px 10px 0;background:transparent;text-align:left;padding:14px 18px;font-size:18px;min-height:56px;color:#3a3a3a}
+  nav button:hover{background:var(--soft)}
+  nav button.on{background:var(--soft);color:var(--navy);border-left-color:var(--navy)}
+  section{grid-column:2;padding:0}
+  section.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+  section.on>*{grid-column:1/-1;min-width:0}
+  h2{font-size:28px;margin:36px 0 6px}
+  h2[style]{font-size:20px!important;margin-top:40px;padding-bottom:8px}
+  .lead{font-size:18px;margin-bottom:8px;max-width:40em}
+  .card{padding:24px;margin-top:16px;display:flex;flex-direction:column}
+  .card h3{font-size:20px}
+  .card .for{font-size:16px;margin-bottom:12px}
+  pre{font-size:17px;line-height:1.7;padding:16px 18px;max-height:300px}
+  .card>pre{flex:0 0 auto}
+  .copy{font-size:18px;margin-top:auto;padding:14px}
+  .card>.more+.copy{margin-top:10px}
+  .btn2,.link{font-size:17px}
+  .where{margin-top:16px;padding:22px 24px}
+  .where b.t{font-size:18px}
+  .where ol{font-size:17px}
+  .where small{font-size:15px}
+  .steps3{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .steps3 div{font-size:17px;align-items:flex-start}
+  .metaphor{padding:22px 24px;font-size:18px;margin-top:16px}
+  .metaphor b{font-size:21px}
+  .skcmp{font-size:18px;padding:18px 22px}
+  .sk ol{font-size:17px}
+  .sk .gh{font-size:15px}
+  .safe{grid-column:2;margin:44px 0 0!important;font-size:17px;padding-top:16px!important}
+  .sitefoot{grid-column:1/-1;margin:28px 0 0;font-size:15px}
+  /* ①②: 카드 + 안내를 나란히 */
+  #t1.on>.card,#t2.on>.card{grid-column:1}
+  #t1.on>.where,#t2.on>.where{grid-column:2;margin-top:16px}
+  /* ③: 실습 1 카드 3개 나란히, 나머지는 2열 */
+  #t3.on{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #t3.on>.card{grid-column:span 3}
+  #t3.on>.card:nth-child(-n+6){grid-column:span 2}
+  #t3 .card h3{font-size:19px}
+  /* ④: 공통지침은 전체 폭, 프로젝트 3개는 나란히 */
+  #t4.on{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #t4.on>.card{grid-column:span 1}
+  #t4.on>.card:nth-child(3){grid-column:1/-1}
+  /* ⑤: 스킬 카드 2열 */
+  #t5.on>.card{grid-column:span 1}
+  #t5 .skcmp{max-width:560px}
+}
+</style>
+<style id="hub-split">
+/* 2026-12-16 v2: 탭을 페이지별로 나눔. 위쪽 이동 줄(← 처음으로 · 이전 · 다음), 처음 화면은 목록 */
+.pagenav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
+.pagenav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;color:var(--navy);font-weight:700;font-size:16px;text-decoration:none}
+.pagenav .pn-mid{display:flex;gap:6px}
+.pagenav .pn-step{border:1px solid var(--line);border-radius:10px;padding:6px 12px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagenav .pn-off{visibility:hidden}
+.pagenav .pn-here{font-size:15px;color:#5c5c5c;font-weight:600;white-space:nowrap}
+section.page{display:block;animation:none}
+.menu{padding:4px 18px 0}
+.menu h2{margin-top:26px}
+.menu ol{list-style:none;margin-top:14px;display:grid;gap:12px}
+.menu li a{display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}
+.menu li a:hover{border-color:var(--navy)}
+.menu .no{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.menu .tx{flex:1;min-width:0}
+.menu .tt{display:block;font-size:19px;font-weight:800;line-height:1.35}
+.menu .ds{display:block;font-size:15.5px;color:#5c5c5c;margin-top:3px;line-height:1.45}
+.menu .go{flex:none;color:var(--navy);font-size:22px;font-weight:700}
+.menu .extra{margin-top:26px;display:grid;gap:12px}
+.menu .extra a{display:block;padding:16px 18px;border:1.5px solid var(--navy);border-radius:14px;color:var(--navy);text-decoration:none;font-size:18px;font-weight:700;min-height:64px}
+.menu .extra small{display:block;font-size:15px;font-weight:500;color:#5c5c5c;margin-top:3px}
+@media (min-width:900px){
+  .pagenav{grid-column:1/-1;padding:14px 0;margin-top:0}
+  .pagenav a{font-size:17px}
+  .pagenav .pn-step{max-width:none}
+  .pagenav .pn-here{font-size:16px}
+  .app.split{display:block;max-width:1120px}
+  .app.split header{display:grid}
+  section.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;padding:0}
+  section.page>*{grid-column:1/-1;min-width:0}
+  .app.split .safe{margin:44px 0 0!important}
+  .app.split .sitefoot{margin:28px 0 0}
+  #t1.page>.card,#t2.page>.card{grid-column:1}
+  #t1.page>.where,#t2.page>.where{grid-column:2;margin-top:16px}
+  #t3.page>.card,#t4.page>.card,#t5.page>.card{grid-column:span 1}
+  #t4.page>.card:nth-child(3){grid-column:1/-1}
+  .menu{padding:0;max-width:1000px}
+  .menu h2{font-size:24px;margin-top:36px}
+  .menu ol{grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .menu li a{min-height:104px;padding:20px 24px}
+  .menu .no{width:52px;height:52px;font-size:23px}
+  .menu .tt{font-size:22px}
+  .menu .ds{font-size:17px}
+  .menu .extra{grid-template-columns:1fr 1fr;gap:16px}
+  .menu .extra a{font-size:19px;padding:18px 24px}
+}
+
+/* v2 split 보정: 이동 줄은 가로 한 줄, 카드는 PC에서 2열(줄 길이 확보) */
+.pagenav{flex-direction:row;flex-wrap:nowrap;position:static}
+@media (min-width:900px){
+  #t3.page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #t3.page>.card,#t3.page>.card:nth-child(-n+6){grid-column:span 1}
+  #t4.page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #t4.page>.card{grid-column:span 1}
+  #t4.page>.card:nth-child(3){grid-column:1/-1}
+}
+.pn-short{display:none}
+@media (max-width:899px){.pn-short{display:inline}.pn-long{display:none}.pagenav .pn-step{max-width:none}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 18px 0}
+.pager a{display:block;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none;min-height:64px;line-height:1.4}
+.pager a small{display:block;font-size:14px;font-weight:500;color:#5c5c5c;margin-bottom:2px}
+.pager .pg-next{text-align:right;grid-column:2}
+.pager .pg-prev{grid-column:1}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager .pg-next,.pager .pg-prev{grid-column:1;text-align:left}}
+@media (min-width:900px){.pager{margin:36px 0 0}.pager a{font-size:19px;padding:18px 22px}}
+</style>
+
+
+
+<body>
+<div class="app split">
+<div class="orgbar"><span>프라임에셋 프리미엄사업부 스탠다드캠퍼스</span><span class="r">QR 웹페이지</span></div>
+<nav class="pagenav" aria-label="페이지 이동"><a class="pn-home" href="./">← 처음으로</a><span class="pn-here">⑥ 보너스</span><span class="pn-mid"><a class="pn-step" href="./">처음으로 ›</a></span></nav>
+<header>
+  <h1>무료 실용 AI · GPT 숨은 기능</h1>
+  <p>글은 쓰던 AI 그대로, 나머지는 무료 전문 도구로.<br>유료 GPT를 쓰고 있어도 바로 써먹는 숨은 기능까지.</p>
+  <div class="jump" style="margin-top:0"><a href="#top5">① 파트별 무료 AI TOP 5</a><a href="#gpt5">② GPT 숨은 기능 &amp; 함정 5</a></div>
+</header>
+
+<section class="page fa-sec" id="top5">
+  <h2>① 파트별 무료 실용 AI TOP 5</h2>
+  <div class="lead">2026년 12월 기준 · 설치 없이 웹·앱에서 바로 쓰는 무료 도구</div>
+  <div class="fa-grid">
+    <div class="card tool"><span class="tp">문서·만화</span><h3>제미나이 노트북</h3><div class="for">약관·제안서 PDF를 넣고 요약·정리</div>
+      <div class="kv"><div><b class="k">무엇을</b>약관·제안서를 넣으면 오디오 브리핑과 코믹 만화로 정리</div><div><b class="k">무료 범위</b>무료 계정 사용 가능 · 코믹(만화)은 12월 출시, 무료 순차 적용</div><div><b class="k">실전 팁</b>고객 설명 전에 약관을 먼저 넣고 "핵심만 쉽게" 요약받기. 한국은 무료 결과물에 워터마크가 붙어요.</div></div>
+      <div class="links"><a class="link" href="https://notebook.google.com/" target="_blank" rel="noopener">제미나이 노트북 바로가기 ↗</a></div></div>
+    <div class="card tool"><span class="tp">검색·출처</span><h3>퍼플렉시티</h3><div class="for">출처 링크가 붙는 AI 검색</div>
+      <div class="kv"><div><b class="k">무엇을</b>답변마다 원문 출처 링크를 표시해 10초 팩트체크</div><div><b class="k">무료 범위</b>기본 검색 무료(무제한) · 심층 리서치는 무료 월 1회</div><div><b class="k">실전 팁</b>GPT 답이 맞는지 헷갈리면 같은 질문을 넣고 출처 링크를 눌러 원문 확인</div></div>
+      <div class="links"><a class="link" href="https://www.perplexity.ai/" target="_blank" rel="noopener">퍼플렉시티 바로가기 ↗</a></div></div>
+    <div class="card tool"><span class="tp">이미지</span><h3>이메진 / 메타 뮤즈</h3><div class="for">고객 안내·SNS 카드용 이미지</div>
+      <div class="kv"><div><b class="k">무엇을</b>고객 안내·SNS 카드용 고화질 이미지를 무료로 제작</div><div><b class="k">무료 범위</b>무료 사용 가능(하루 사용량 제한 있음)</div><div><b class="k">실전 팁</b>이미지 속 글자는 틀릴 수 있으니, 문구는 이미지 밖에서 따로 넣기</div></div></div>
+    <div class="card tool"><span class="tp">영상</span><h3>구글 Vids</h3><div class="for">안내 영상·숏폼 릴스</div>
+      <div class="kv"><div><b class="k">무엇을</b>대본을 넣으면 영상·AI 아바타 안내 영상 제작</div><div><b class="k">무료 범위</b>완성 영상 최대 30분 · AI 아바타 최대 60초(무료 월 6회, 프리셋) · 2027/1/31까지 무료 AI 영상 최대 25편 프로모션</div><div><b class="k">실전 팁</b>프로모션 기간(2027/1/31까지)에는 초가 아니라 편 수로 차감되니, 10~15초로 길게 뽑아 잘라 쓰기. 세로 9:16 · 가로 16:9</div></div>
+      <div class="links"><a class="link" href="https://vids.google.com/" target="_blank" rel="noopener">구글 Vids 바로가기 ↗</a></div></div>
+    <div class="card tool"><span class="tp">도식·인포그래픽</span><h3>Napkin AI</h3><div class="for">글을 고객용 도식으로</div>
+      <div class="kv"><div><b class="k">무엇을</b>글을 붙여넣으면 10초 만에 고객용 도식·인포그래픽 생성</div><div><b class="k">무료 범위</b>주당 500크레딧(약 500단어 분량) 무료 · PNG·PDF 내보내기</div><div><b class="k">실전 팁</b>GPT로 핵심 5줄을 먼저 정리한 뒤 붙여넣으면 도식이 깔끔하게 나와요</div></div>
+      <div class="links"><a class="link" href="https://www.napkin.ai/" target="_blank" rel="noopener">Napkin AI 바로가기 ↗</a></div></div>
+  </div>
+  <div class="metaphor"><b>이미 유료 GPT를 쓰고 있어도</b>, 영상·도식·출처검증까지 따로 결제할 필요 없습니다. 글·기획은 GPT, 나머지는 무료 전문 도구로 조합하세요.</div>
+</section>
+
+<section class="page fa-sec" id="gpt5">
+  <h2>② 유료 GPT도 놓치는 숨은 기능 &amp; 함정 5가지</h2>
+  <div class="lead">초급은 처음부터, 오래 쓴 분도 다시 점검해 보세요.</div>
+  <div class="fx-grid">
+    <div class="card fx trap"><h3><span class="fxn">1</span>함정 · 한 채팅방에 계속 이어 묻기</h3><div class="for">대화 오염</div>
+      <div class="why">대화가 길어지면 앞 고객 조건이 뒤 고객 글에 섞이고 답의 질이 떨어져요.</div>
+      <div class="sol"><b class="k">이렇게</b>고객·주제가 바뀌면 무조건 <b>새 채팅</b> · 매번 반복하는 기준만 <b>프로젝트</b>에 보관</div></div>
+    <div class="card fx trap"><h3><span class="fxn">2</span>함정 · AI의 무조건 맞장구</h3><div class="for">아첨 편향</div>
+      <div class="why">"이 제안서 괜찮지?"라고 물으면 좋다고만 해서 빈틈이 안 보여요.</div>
+      <div class="sol"><b class="k">이렇게</b>질문 끝에 아래 한 줄을 붙여 물어보기</div>
+      <pre class="cp" id="p1">고객 입장에서 거절할 이유 3가지부터 냉정하게 짚어 줘</pre>
+      <button class="copy" data-copy="p1">📋 아첨 방지 역질문 복사</button></div>
+    <div class="card fx"><h3><span class="fxn">3</span>숨은 기능 · Canvas(캔버스) 핀셋 수정</h3><div class="for">고칠 부분만 고치기</div>
+      <div class="why">한 줄만 고치려다 전체 글이 다시 써지는 일을 막아 줘요.</div>
+      <div class="sol"><b class="k">이렇게</b>전체 다시 쓰기 금지 · 캔버스로 열고 <b>고칠 문장만 드래그</b>해서 부드럽게·짧게 바로 수정</div></div>
+    <div class="card fx"><h3><span class="fxn">4</span>숨은 기능 · 임시 채팅으로 메모리 오염 차단</h3><div class="for">1회성 상담 정리</div>
+      <div class="why">특정 고객 상담 내용이 메모리에 남아 엉뚱한 글에 섞일 수 있어요.</div>
+      <div class="sol"><b class="k">이렇게</b>1회성 고객 상담 정리는 <b>임시 채팅 ON</b> (기록·메모리에 저장 안 됨) · 실명·주민번호는 넣지 않기</div></div>
+    <div class="card fx"><h3><span class="fxn">5</span>숨은 기능 · 예약 작업(Tasks) &amp; 심층 리서치</h3><div class="for">결제자 90%가 안 쓰는 본전 기능</div>
+      <div class="why">정해진 시간에 알아서 요약해 주고, 여러 자료를 출처까지 붙여 보고서로 정리해 줘요.</div>
+      <div class="sol"><b class="k">이렇게</b><b>매주 월요일</b> 보험 뉴스 자동 요약 · 출처 달린 <b>A4 보고서</b> 자동 작성 (요금제별 사용 가능 여부는 앱에서 확인)</div>
+      <pre class="cp" id="p2">매주 월요일 아침 8시에 지난주 보험 업계 뉴스와 제도 변경 사항을 5줄로 요약해 줘. 각 항목마다 출처 링크를 달고, 보험설계사가 고객 상담 때 알아 두면 좋을 점을 한 줄씩 덧붙여 줘.</pre>
+      <button class="copy" data-copy="p2">📋 매주 월요일 보험 뉴스 예약 작업 복사</button></div>
+  </div>
+</section>
+
+<div class="safe"><span class="deco">📘</span> 숫자·약관은 원본 약관·공시로 다시 확인해요.<br><span class="deco">⚖️</span> 보상은 “약관과 보험사 심사에 따라 달라질 수 있어요”.<br><span class="deco">📝</span> 블로그·카페 글은 보험광고 심의 후 올려요.</div>
+<div class="pager"><a class="pg-prev" href="./"><small>돌아가기</small>처음 목록</a><a class="pg-next" href="skills.html"><small>이전 단계</small>⑤ 2부 · 추천 스킬</a></div>
+<footer class="sitefoot"><span>강사 강호진 · 온라인영업</span></footer>
+</div>
+<div class="toast" id="toast">✅ 복사되었습니다!</div>
+<script>
+const TEXTS = {
+ p1: "고객 입장에서 거절할 이유 3가지부터 냉정하게 짚어 줘",
+ p2: "매주 월요일 아침 8시에 지난주 보험 업계 뉴스와 제도 변경 사항을 5줄로 요약해 줘. 각 항목마다 출처 링크를 달고, 보험설계사가 고객 상담 때 알아 두면 좋을 점을 한 줄씩 덧붙여 줘."
+};
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+async function copyText(text){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+  return fallbackCopy(text);
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const ok=await copyText(TEXTS[b.dataset.copy]);
+  toast(ok?'✅ 복사되었습니다!':'⚠️ 길게 눌러 직접 복사해 주세요');
+}));
+</script>
+</body>
+</html>

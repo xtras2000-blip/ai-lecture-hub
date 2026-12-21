@@ -281,9 +281,9 @@ ms.innerHTML = '<option value="">월</option>' + Array.from({length:12},(_,i)=>i
 function onDate(){
   const y=+ys.value, m=+ms.value || 6;
   if(!y) return;
-  if (y*100+m >= 202605 && !(y===2026 && m===5)) { $('#genHint').textContent='2026년 5월 6일 이후 가입은 5세대 실손이라 이 실습 계산기에서는 계산하지 않아요. 증권을 확인해 주세요.'; }
   const g = pickGenByDate(y, m);
   setGen(g, defaultType(g,y,m));
+  if (y*100+m >= 202605 && !(y===2026 && m===5)) { $('#genHint').textContent='2026년 5월 6일 이후 가입은 5세대 실손이라 이 실습 계산기에서는 계산하지 않아요. 증권을 확인해 주세요.'; }
   if ((y===2009||y===2017||y===2021) && !ms.value) $('#genHint').textContent += ' ※ '+y+'년은 가입 월에 따라 세대가 달라요. 월도 골라 주세요.';
 }
 ys.onchange=onDate; ms.onchange=onDate;

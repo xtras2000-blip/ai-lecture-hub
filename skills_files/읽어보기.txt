@@ -1,0 +1,27 @@
+추천 스킬 7종 · 바로 올리기 파일
+================================
+
+■ Claude에 올리는 방법 (무료 계정, PC)
+ 1. 받은 ZIP 파일은 압축을 풀지 않고 그대로 둡니다.
+ 2. Claude 왼쪽 메뉴 '플러그인' → 위쪽 'Skills' 탭 → 오른쪽 '추가 ▾'
+ 3. '플러그인 업로드'를 누르고 받은 ZIP 파일을 고릅니다.
+ 4. 목록에 스킬이 보이면 켜져 있는지 확인합니다.
+
+■ 들어 있는 파일
+ 1_humanize-korean.zip   AI 티 빼고 사람 말투로
+ 2_copywriting.zip       소개글·상담 신청 문구
+ 3_social.zip            SNS 카드뉴스·릴스 대본
+ 4_pdf.zip               약관·설계서 PDF 읽고 정리
+ 5_frontend-design.zip   고객용 웹페이지 예쁘게
+ 6_pptx.zip              교육·설명 자료 PPT 만들기
+ 7_doc-coauthoring.zip   제안서·안내문 함께 쓰기
+
+■ 출처 (공식 원문 그대로)
+ 1: github.com/epoko77-ai/im-not-ai (공식 배포 ZIP)
+ 2·3: github.com/coreyhaines31/marketingskills
+ 4~7: github.com/anthropics/skills
+ 각 스킬의 라이선스는 폴더 안 LICENSE 파일을 따릅니다.
+
+■ 주의
+ - 스킬은 일하는 순서를 알려 주는 설명서예요. 결과는 꼭 한 번 더 확인하세요.
+ - 숫자·약관은 원본 약관·공시로 다시 확인하고, 블로그·SNS 글은 보험광고 심의 후 올려요.
